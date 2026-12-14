@@ -112,9 +112,9 @@ radial-gradient(40% 50% at 10% 100%,#2f6bff22,transparent 70%),var(--bg)}
 @media(max-width:1050px){.nic{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.nic{grid-template-columns:minmax(0,1fr)}}
 .nc{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
-.nc .im{height:260px;background:#0b0d16;overflow:hidden;display:flex;justify-content:center;align-items:flex-start;padding-top:22px}
-.nc .im img{width:min(68%,230px);height:auto;align-self:flex-start;flex:none;border-radius:22px 22px 0 0;box-shadow:0 -6px 30px #0006}
-.nc .im .club{align-self:stretch;width:min(68%,230px)}
+.nc .im{height:260px;background:#0b0d16;overflow:hidden;display:block;text-align:center;padding-top:22px}
+.nc .im img{display:inline-block;vertical-align:top;width:min(68%,230px);height:auto;border-radius:22px 22px 0 0;box-shadow:0 -6px 30px #0006}
+.nc .im .club{display:inline-block;vertical-align:top;width:min(68%,230px);height:100%;text-align:left}
 .nc .tx{padding:20px 22px 24px}
 .nc ul{margin:12px 0 0;padding:0;list-style:none;color:var(--mute);font-size:15px}
 .nc li{padding:4px 0 4px 20px;position:relative}
@@ -549,7 +549,7 @@ $("book").onclick=()=>{
 
 /* sections */
 function render(){
- $("nic").innerHTML=NICHES.map(n=>`<div class="nc"><div class="im">${n.img?`<img src="img/${n.img}.webp" alt="">`:`<div class="club"><b>F·CLUB</b>${W("Свободно сейчас: 9 из 30","Free now: 9 of 30","Қазір бос: 30-дан 9")}<div class="seats">${Array.from({length:30},(_,i)=>`<i class="${[2,5,7,11,12,17,22,26,29].includes(i)?"f":i===12?"m":""}"></i>`).join("")}</div><div style="margin-top:10px;color:#8f97b8">${W("Зелёные — свободны","Green — free","Жасылы — бос")}</div></div>`}</div><div class="tx"><h3>${T(n.t,L)}</h3><ul>${T(n.l,L).map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`).join("");
+ $("nic").innerHTML=NICHES.map(n=>`<div class="nc"><div class="im">${n.img?`<img src="img/${n.img}.webp" width="520" height="1125" alt="">`:`<div class="club"><b>F·CLUB</b>${W("Свободно сейчас: 9 из 30","Free now: 9 of 30","Қазір бос: 30-дан 9")}<div class="seats">${Array.from({length:30},(_,i)=>`<i class="${[2,5,7,11,12,17,22,26,29].includes(i)?"f":i===12?"m":""}"></i>`).join("")}</div><div style="margin-top:10px;color:#8f97b8">${W("Зелёные — свободны","Green — free","Жасылы — бос")}</div></div>`}</div><div class="tx"><h3>${T(n.t,L)}</h3><ul>${T(n.l,L).map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`).join("");
  $("fg").innerHTML=FEAT.map(f=>`<div class="fc${f.pr?" pr":""}"><div class="ih">${ic[f.i]}</div><h3>${T(f.t,L)}</h3><ul>${T(f.l,L).map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
  $("pri").innerHTML=PRI.map(p=>`<div><h3>${T(p.t,L)}</h3><p>${T(p.p,L)}</p></div>`).join("");
  $("steps").innerHTML=STEPS.map(s=>`<div class="st"><div class="d">${T(s.d,L)}</div><div class="bar"><i style="left:${s.a}%;width:${s.w}%"></i><span>${T(s.t,L)}</span></div></div>`).join("");
@@ -608,7 +608,7 @@ new MutationObserver(drawTheme).observe(document.documentElement,{attributes:tru
 
 drawTheme();setLang(L);
 if("serviceWorker" in navigator&&location.protocol==="https:"&&!location.hostname.endsWith("claude.ai")&&!location.hostname.endsWith("claudeusercontent.com")){
- try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+ try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{})}catch(e){}
 }
 }
 </script>
