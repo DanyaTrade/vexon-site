@@ -24,10 +24,6 @@
 --sh:light-dark(0 14px 40px #0000001a,0 20px 60px #000c);
 --chr:linear-gradient(180deg,#ffffff 0%,#e6e8ec 30%,#9a9fa7 48%,#62666e 52%,#cfd3d9 72%,#f6f7f9 100%);
 --pbg:linear-gradient(180deg,#fbfbfc 0%,#d9dce0 46%,#b3b7be 54%,#eceef1 100%);--pink:#0a0a0b}
-:root[data-theme=light]{color-scheme:light;
---chr:linear-gradient(180deg,#4b4f56 0%,#16171a 46%,#000 54%,#3d4047 100%);
---pbg:linear-gradient(180deg,#2a2b2f,#0b0b0c);--pink:#f3f3f4}
-:root[data-theme=dark]{color-scheme:dark}
 .inv,.turn,.fin,.pl.hot,.tot,.fc.pr{--bg:#060607;--card:#0f0f12;--line:#ffffff1c;--ink:#ececef;--mute:#9a9ea6;--ac:#d6d9de;--soft:#18181c;
 --chr:linear-gradient(180deg,#ffffff 0%,#e6e8ec 30%,#9a9fa7 48%,#62666e 52%,#cfd3d9 72%,#f6f7f9 100%);
 --pbg:linear-gradient(180deg,#fbfbfc 0%,#d9dce0 46%,#b3b7be 54%,#eceef1 100%);--pink:#0a0a0b;color:var(--ink)}
@@ -264,7 +260,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-bet
   </nav>
   <div class="tg">
    <div class="seg" role="group" aria-label="Language"><button id="lru" class="on">RU</button><button id="lkk">KZ</button><button id="len">EN</button></div>
-   <button class="ic" id="thm" aria-label="Тема"></button>
   </div>
   <a class="btn p" href="#calc" data-i="hb">Обсудить проект</a>
   <button class="ic" id="mb" aria-label="Меню" aria-expanded="false" aria-controls="menu"></button>
@@ -575,8 +570,8 @@ const W=(r,e,k)=>L==="ru"?r:L==="en"?e:k;
 const fr=x=>W("от "+x,"from "+x,x+" бастап");
 const fmt=(n)=>n.toLocaleString("ru-RU").replace(/\s/g,"\u00a0")+"\u00a0₸";
 let L="ru",st={n:0,p:"g",a:[]};
-try{const s=JSON.parse(localStorage.getItem("vx")||"{}");if(s.l)L=s.l;if(s.c)st=Object.assign(st,s.c);if(s.t)document.documentElement.dataset.theme=s.t}catch(e){}
-const save=()=>{try{localStorage.setItem("vx",JSON.stringify({l:L,c:st,t:document.documentElement.dataset.theme||""}))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem("vx")||"{}");if(s.l)L=s.l;if(s.c)st=Object.assign(st,s.c);}catch(e){}
+const save=()=>{try{localStorage.setItem("vx",JSON.stringify({l:L,c:st}))}catch(e){}};
 const $=id=>document.getElementById(id);
 
 /* demo phone */
@@ -673,15 +668,7 @@ function goNiche(i){
 }
 setMenu(false);
 
-/* theme */
-const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',
- MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>';
-const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":true};
-function drawTheme(){$("thm").innerHTML=isDark()?SUN:MOON;$("thm").setAttribute("aria-label",isDark()?"Светлая тема":"Тёмная тема")}
-$("thm").onclick=()=>{document.documentElement.dataset.theme=isDark()?"light":"dark";drawTheme();save()};
-new MutationObserver(drawTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
-
-drawTheme();setLang(L);
+setLang(L);
 if("serviceWorker" in navigator&&location.protocol==="https:"&&!location.hostname.endsWith("claude.ai")&&!location.hostname.endsWith("claudeusercontent.com")){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{})}catch(e){}
 }
