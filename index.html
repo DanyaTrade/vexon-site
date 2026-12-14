@@ -24,7 +24,7 @@
 --sh:light-dark(0 10px 30px #1b2a5a1a,0 10px 40px #0008)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:78px}
+html{scroll-behavior:smooth;scroll-padding-top:calc(78px + env(safe-area-inset-top,0px))}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;transition:background .3s,color .3s}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -58,7 +58,25 @@ nav a:hover{color:var(--ink)}
 .ic svg{width:20px;height:20px}
 .hd .btn{min-height:44px;padding:0 18px;font-size:15px}
 @media(max-width:980px){nav{display:none}.tg{margin-left:auto}}
-@media(max-width:560px){.hd .btn{display:none}.logo{font-size:20px}}
+@media(max-width:560px){.hd .btn{display:none}.logo{font-size:20px}.hd{gap:10px}.tg{gap:6px}.seg button{min-width:36px}}
+.menu{position:fixed;left:0;right:0;top:var(--hh,68px);bottom:0;z-index:19;background:color-mix(in srgb,var(--bg) 97%,transparent);backdrop-filter:blur(12px);overflow:auto;overscroll-behavior:contain;padding:22px max(5vw,16px) calc(40px + env(safe-area-inset-bottom,0px));display:none}
+.menu.on{display:block;animation:mf .2s ease-out}
+@keyframes mf{from{opacity:0;transform:translateY(-8px)}}
+.menu .wrap{max-width:760px}
+.mlb{font-weight:800;font-size:14px;color:var(--mute);margin-bottom:10px}
+.biz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:26px}
+.biz button{min-height:64px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px/1.25 Manrope;text-align:left;padding:10px 14px;cursor:pointer;display:flex;align-items:center;gap:12px}
+.biz button:hover{border-color:var(--blue)}
+.biz b{flex:none;width:36px;height:36px;border-radius:11px;background:var(--soft);color:var(--blue2);display:grid;place-items:center}
+.biz b svg{width:20px;height:20px}
+.biz span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:520px){.biz button{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 14px}}
+.ml a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid var(--line);text-decoration:none;font:700 18px Manrope}
+.ml a::after{content:"→";color:var(--blue2);font-size:20px}
+.ml a:hover{color:var(--blue2)}
+.mcta{margin-top:24px}
+.nc{transition:box-shadow .3s}
+.nc.hl{box-shadow:0 0 0 3px var(--blue),0 0 40px #2f6bff66}
 
 /* hero */
 .hero{position:relative;overflow:hidden;background:
@@ -235,8 +253,28 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-bet
    <button class="ic" id="thm" aria-label="Тема"></button>
   </div>
   <a class="btn p" href="#calc" data-i="hb">Обсудить проект</a>
+  <button class="ic" id="mb" aria-label="Меню" aria-expanded="false" aria-controls="menu"></button>
  </div>
 </header>
+
+<div class="menu" id="menu">
+ <div class="wrap">
+  <div class="mlb" data-i="m1">Ваш бизнес</div>
+  <div class="biz" id="biz"></div>
+  <div class="mlb" data-i="m2">Разделы</div>
+  <div class="ml" id="ml">
+   <a href="#why" data-i="m3">Почему нужен сайт</a>
+   <a href="#what" data-i="w0">Для кого делаем</a>
+   <a href="#features" data-i="f0">Что будет у вас</a>
+   <a href="#values" data-i="v0">Что для нас главное</a>
+   <a href="#how" data-i="n3">Как работаем</a>
+   <a href="#prices" data-i="r0">Пакеты и цены</a>
+   <a href="#calc" data-i="b1">Рассчитать стоимость</a>
+   <a href="#faq" data-i="q0">Частые вопросы</a>
+  </div>
+  <div class="mcta"><a class="btn p" href="https://instagram.com/vexon.kz" target="_blank" rel="noopener" data-i="k8">Написать в Instagram</a></div>
+ </div>
+</div>
 
 <section class="band hero" id="top">
  <div class="wrap">
@@ -408,7 +446,7 @@ f0:"What you get",f1:"Not just a business-card site but a system: guests find yo
 v0:"What matters to us",s0:"How we work: a website in 7 days",s1:"You provide the materials and answer questions. We handle the rest.",s2:"An App Store and Google Play app takes 3–5 weeks: developer accounts and store review are needed.",
 r0:"Packages and pricing",r1:"Approximate prices. We give the exact figure after a short talk about your venue.",r2:"Domain and hosting are paid separately, at cost. Apple and Google developer accounts are registered to the venue.",
 k0:"Build your project",k1:"Pick a package and add-ons to see an estimate and a ready request you can send us on Instagram.",k2:"Your niche",k3:"Package",k4:"Add-ons",k5:"One-time",k6:"Support per month",k7:"Copy request",k8:"Message on Instagram",
-q0:"Frequently asked questions",z0:"Let guests come to you",z1:"Message us — in 15 minutes we'll work out what your venue needs and name the timeline and price.",z2:"Estimate the cost",ft:"Websites and apps for business · Astana"};
+q0:"Frequently asked questions",z0:"Let guests come to you",z1:"Message us — in 15 minutes we'll work out what your venue needs and name the timeline and price.",z2:"Estimate the cost",m1:"Your business",m2:"Sections",m3:"Why you need a website",ft:"Websites and apps for business · Astana"};
 
 const T=(o,l)=>typeof o==="string"?o:o[l];
 const ic={
@@ -486,7 +524,7 @@ f0:"Сізде не болады",f1:"Жай сайт-визитка емес, �
 v0:"Біз үшін ең маңыздысы",s0:"Қалай жұмыс істейміз: сайт 7 күнде",s1:"Сіз материалдарды бересіз және сұрақтарға жауап бересіз. Қалғаны — бізде.",s2:"App Store мен Google Play-дегі қосымша — 3–5 апта: әзірлеуші аккаунттары мен дүкендердің тексеруі қажет.",
 r0:"Пакеттер мен бағалар",r1:"Бағалар шамамен берілген. Нақты соманы мекемеңіз туралы қысқа әңгімеден кейін айтамыз.",r2:"Домен мен хостинг өзіндік құны бойынша бөлек төленеді. Apple мен Google әзірлеуші аккаунттары мекеменің атына рәсімделеді.",
 k0:"Жобаңызды құрастырыңыз",k1:"Пакет пен қосымшаларды таңдаңыз — шамамен құнын және бізге Instagram-ға жіберуге болатын дайын өтінімді көресіз.",k2:"Сіздің салаңыз",k3:"Пакет",k4:"Қосымшалар",k5:"Бір реттік",k6:"Айлық қолдау",k7:"Өтінімді көшіру",k8:"Instagram-ға жазу",
-q0:"Жиі қойылатын сұрақтар",z0:"Қонақтар сізге келсін",z1:"Бізге жазыңыз — 15 минутта мекемеңізге не қажет екенін анықтап, мерзімі мен бағасын айтамыз.",z2:"Құнын есептеу",ft:"Бизнеске арналған сайттар мен қосымшалар · Астана"};
+q0:"Жиі қойылатын сұрақтар",z0:"Қонақтар сізге келсін",z1:"Бізге жазыңыз — 15 минутта мекемеңізге не қажет екенін анықтап, мерзімі мен бағасын айтамыз.",z2:"Құнын есептеу",m1:"Сіздің бизнесіңіз",m2:"Бөлімдер",m3:"Сайт не үшін керек",ft:"Бизнеске арналған сайттар мен қосымшалар · Астана"};
 const KA={
  nic:[["Кафе мен мейрамханалар",["iiko-мен синхрондалған фото-мәзір","Үстел брондау және зал схемасы","Kaspi арқылы депозит, банкеттер","Үстелден QR-код арқылы тапсырыс"]],
   ["Фитнес-залдар",["Жаттығулар кестесі","Бірнеше рет басып жазылу","Абонементтер және ұзарту туралы еске салу","Push-хабарламалары бар жеке қосымша"]],
@@ -550,6 +588,9 @@ $("book").onclick=()=>{
 /* sections */
 function render(){
  $("nic").innerHTML=NICHES.map(n=>`<div class="nc"><div class="im">${n.img?`<img src="img/${n.img}.webp" width="520" height="1125" alt="">`:`<div class="club"><b>F·CLUB</b>${W("Свободно сейчас: 9 из 30","Free now: 9 of 30","Қазір бос: 30-дан 9")}<div class="seats">${Array.from({length:30},(_,i)=>`<i class="${[2,5,7,11,12,17,22,26,29].includes(i)?"f":i===12?"m":""}"></i>`).join("")}</div><div style="margin-top:10px;color:#8f97b8">${W("Зелёные — свободны","Green — free","Жасылы — бос")}</div></div>`}</div><div class="tx"><h3>${T(n.t,L)}</h3><ul>${T(n.l,L).map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`).join("");
+ const NI=[ic.cal,ic.usr,ic.app,ic.web];
+ $("biz").innerHTML=NICHES.map((n,i)=>`<button data-b="${i}"><b>${NI[i]}</b><span>${T(n.t,L)}</span></button>`).join("");
+ $("biz").querySelectorAll("button").forEach(b=>b.onclick=()=>goNiche(+b.dataset.b));
  $("fg").innerHTML=FEAT.map(f=>`<div class="fc${f.pr?" pr":""}"><div class="ih">${ic[f.i]}</div><h3>${T(f.t,L)}</h3><ul>${T(f.l,L).map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
  $("pri").innerHTML=PRI.map(p=>`<div><h3>${T(p.t,L)}</h3><p>${T(p.p,L)}</p></div>`).join("");
  $("steps").innerHTML=STEPS.map(s=>`<div class="st"><div class="d">${T(s.d,L)}</div><div class="bar"><i style="left:${s.a}%;width:${s.w}%"></i><span>${T(s.t,L)}</span></div></div>`).join("");
@@ -597,6 +638,26 @@ function setLang(l){L=l;document.documentElement.lang=l;
  document.title=W("VEXON — сайты и приложения","VEXON — websites and apps","VEXON — сайттар мен қосымшалар");
  drawDemo();seedDemo();render();save()}
 $("lru").onclick=()=>setLang("ru");$("lkk").onclick=()=>setLang("kk");$("len").onclick=()=>setLang("en");
+
+/* menu */
+const BUR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+ CLS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const menu=$("menu"),mb=$("mb");
+function setMenu(on){
+ if(on)document.documentElement.style.setProperty("--hh",document.querySelector("header").getBoundingClientRect().bottom+"px");
+ menu.classList.toggle("on",on);mb.innerHTML=on?CLS:BUR;mb.setAttribute("aria-expanded",on?"true":"false");
+ if(on)menu.scrollTop=0;
+}
+mb.onclick=()=>setMenu(!menu.classList.contains("on"));
+$("ml").addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.classList.contains("on")){setMenu(false);mb.focus()}});
+function goNiche(i){
+ setMenu(false);st.n=i;calc();
+ const c=$("nic").children[i];if(!c)return;
+ c.scrollIntoView({behavior:"smooth",block:"start"});
+ c.classList.add("hl");setTimeout(()=>c.classList.remove("hl"),1800);
+}
+setMenu(false);
 
 /* theme */
 const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',
