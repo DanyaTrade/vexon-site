@@ -63,6 +63,8 @@ nav a:hover{color:var(--ink)}
 .ic{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
 .ic:hover{border-color:var(--ac)}
 .ic svg{width:19px;height:19px}
+.btn .tgi{width:19px;height:19px;flex:none}
+.tot .cta .btn.p{flex:1 1 100%}
 .hd .btn{min-height:44px;padding:0 18px;font-size:14px}
 @media(max-width:980px){nav{display:none}.tg{margin-left:auto}}
 @media(max-width:560px){.hd .btn{display:none}.logo{font-size:17px}.hd{gap:10px}.tg{gap:6px}.seg button{min-width:36px}}
@@ -329,7 +331,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-bet
    <a href="#calc" data-i="b1">Рассчитать стоимость</a>
    <a href="#faq" data-i="q0">Частые вопросы</a>
   </div>
-  <div class="mcta"><a class="btn p" href="https://instagram.com/vexon.kz" target="_blank" rel="noopener" data-i="k8">Написать в Instagram</a></div>
+  <div class="mcta cta"><a class="btn p" href="https://t.me/vexonkz_bot" target="_blank" rel="noopener"><svg class="tgi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5ZM9.6 14.4l-.4 4.1-1.5-4.7 10.4-6.6c.5-.3.9-.1.5.2Z"/></svg><span data-i="tgw">Написать в Telegram</span></a><a class="btn g" href="https://instagram.com/vexon.kz" target="_blank" rel="noopener">Instagram</a></div>
  </div>
 </div>
 
@@ -452,7 +454,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-bet
 <section class="band" id="calc">
  <div class="wrap">
   <h2 data-i="k0">Соберите свой проект</h2>
-  <p class="lead" data-i="k1">Выберите пакет и дополнения — увидите примерную стоимость и готовую заявку, которую можно отправить нам в Instagram.</p>
+  <p class="lead" data-i="k1">Выберите пакет и дополнения — увидите примерную стоимость и готовую заявку, которую можно отправить нам в Telegram.</p>
   <div class="calc">
    <div class="cbox">
     <h3 data-i="k2">Ваша ниша</h3>
@@ -469,9 +471,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-bet
     <div class="big" id="t2" style="font-size:clamp(22px,2.4vw,28px)"></div>
     <textarea id="msg" aria-label="Заявка" readonly></textarea>
     <div class="cta" style="margin-top:0">
-     <button class="btn p" id="cp" data-i="k7">Скопировать заявку</button>
-     <a class="btn" style="background:#ffffff1f;color:#fff" href="https://instagram.com/vexon.kz" target="_blank" rel="noopener" data-i="k8">Написать в Instagram</a>
+     <a class="btn p" id="cp" href="https://t.me/vexonkz_bot" target="_blank" rel="noopener"><svg class="tgi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5ZM9.6 14.4l-.4 4.1-1.5-4.7 10.4-6.6c.5-.3.9-.1.5.2Z"/></svg><span data-i="k7">Отправить заявку в Telegram</span></a>
+     <a class="btn g" href="https://instagram.com/vexon.kz" target="_blank" rel="noopener">Instagram</a>
     </div>
+    <div class="sm" id="cpn" data-i="k9">Текст заявки скопируется сам — просто вставьте его в чат.</div>
    </div>
   </div>
  </div>
@@ -489,7 +492,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-bet
   <h2 data-i="z0">Пусть гости приходят к вам</h2>
   <p class="lead" data-i="z1">Напишите нам — за 15 минут разберёмся, что нужно вашему заведению, и назовём сроки и цену.</p>
   <div class="cta" style="justify-content:center">
-   <a class="btn p" href="https://instagram.com/vexon.kz" target="_blank" rel="noopener">Instagram @vexon.kz</a>
+   <a class="btn p" href="https://t.me/vexonkz_bot" target="_blank" rel="noopener"><svg class="tgi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5ZM9.6 14.4l-.4 4.1-1.5-4.7 10.4-6.6c.5-.3.9-.1.5.2Z"/></svg><span data-i="tgw">Написать в Telegram</span></a>
+   <a class="btn o" href="https://instagram.com/vexon.kz" target="_blank" rel="noopener">Instagram @vexon.kz</a>
    <a class="btn o" href="#calc" data-i="z2">Рассчитать стоимость</a>
   </div>
  </div>
@@ -499,7 +503,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-bet
  <div class="wrap">
   <a class="logo" href="#top">VEXON</a>
   <span data-i="ft">Сайты и приложения для бизнеса · Астана</span>
-  <span>vexon.kz · @vexon.kz</span>
+  <span><a href="https://t.me/vexonkz_bot" target="_blank" rel="noopener">Telegram @vexonkz_bot</a> · <a href="https://instagram.com/vexon.kz" target="_blank" rel="noopener">Instagram @vexon.kz</a></span>
   <span>© 2026 VEXON</span>
  </div>
 </footer>
@@ -520,7 +524,7 @@ w0:"Who we build for",w1:"A feature set for each niche. Not a template, but a si
 f0:"What you get",f1:"Not just a business-card site but a system: guests find you, book, pay, and then come back.",f2:"Admin panel: menu and stop-list update from iiko automatically.",f3:"The same site on a computer.",
 v0:"What matters to us",s0:"How we work: a website in 7 days",s1:"You provide the materials and answer questions. We handle the rest.",s2:"An App Store and Google Play app takes 3–5 weeks: developer accounts and store review are needed.",
 r0:"Packages and pricing",r1:"Approximate prices. We give the exact figure after a short talk about your venue.",r2:"Domain and hosting are paid separately, at cost. Apple and Google developer accounts are registered to the venue.",
-k0:"Build your project",k1:"Pick a package and add-ons to see an estimate and a ready request you can send us on Instagram.",k2:"Your niche",k3:"Package",k4:"Add-ons",k5:"One-time",k6:"Support per month",k7:"Copy request",k8:"Message on Instagram",
+k0:"Build your project",k1:"Pick a package and add-ons to see an estimate and a ready request you can send us on Telegram.",k2:"Your niche",k3:"Package",k4:"Add-ons",k5:"One-time",k6:"Support per month",k7:"Send request on Telegram",k9:"The request text is copied automatically — just paste it into the chat.",tgw:"Message on Telegram",k8:"Message on Instagram",
 q0:"Frequently asked questions",z0:"Let guests come to you",z1:"Message us — in 15 minutes we'll work out what your venue needs and name the timeline and price.",z2:"Estimate the cost",m1:"Your business",m2:"Sections",m3:"Why you need a website",g1:"Where do we start? Pick your business",g2:"or see everything in order ↓",g3:"Your business",g4:"What you get",g6:"Estimate for me",g7:"Another business",g8:"What we build",ft:"Websites and apps for business · Astana"};
 
 const T=(o,l)=>typeof o==="string"?o:o[l];
@@ -605,7 +609,7 @@ w0:"Кімге жасаймыз",w1:"Әр салаға — өз функциял
 f0:"Сізде не болады",f1:"Жай сайт-визитка емес, жүйе: қонақ табады, брондайды, төлейді, сосын қайта келеді.",f2:"Әкімші панелі: мәзір мен стоп-лист iiko-дан өзі жаңарады.",f3:"Сол сайт компьютерде.",
 v0:"Біз үшін ең маңыздысы",s0:"Қалай жұмыс істейміз: сайт 7 күнде",s1:"Сіз материалдарды бересіз және сұрақтарға жауап бересіз. Қалғаны — бізде.",s2:"App Store мен Google Play-дегі қосымша — 3–5 апта: әзірлеуші аккаунттары мен дүкендердің тексеруі қажет.",
 r0:"Пакеттер мен бағалар",r1:"Бағалар шамамен берілген. Нақты соманы мекемеңіз туралы қысқа әңгімеден кейін айтамыз.",r2:"Домен мен хостинг өзіндік құны бойынша бөлек төленеді. Apple мен Google әзірлеуші аккаунттары мекеменің атына рәсімделеді.",
-k0:"Жобаңызды құрастырыңыз",k1:"Пакет пен қосымшаларды таңдаңыз — шамамен құнын және бізге Instagram-ға жіберуге болатын дайын өтінімді көресіз.",k2:"Сіздің салаңыз",k3:"Пакет",k4:"Қосымшалар",k5:"Бір реттік",k6:"Айлық қолдау",k7:"Өтінімді көшіру",k8:"Instagram-ға жазу",
+k0:"Жобаңызды құрастырыңыз",k1:"Пакет пен қосымшаларды таңдаңыз — шамамен құнын және бізге Telegram-ға жіберуге болатын дайын өтінімді көресіз.",k2:"Сіздің салаңыз",k3:"Пакет",k4:"Қосымшалар",k5:"Бір реттік",k6:"Айлық қолдау",k7:"Өтінімді Telegram-ға жіберу",k9:"Өтінім мәтіні өзі көшіріледі — оны чатқа қойыңыз.",tgw:"Telegram-ға жазу",k8:"Instagram-ға жазу",
 q0:"Жиі қойылатын сұрақтар",z0:"Қонақтар сізге келсін",z1:"Бізге жазыңыз — 15 минутта мекемеңізге не қажет екенін анықтап, мерзімі мен бағасын айтамыз.",z2:"Құнын есептеу",m1:"Сіздің бизнесіңіз",m2:"Бөлімдер",m3:"Сайт не үшін керек",g1:"Неден бастаймыз? Бизнесіңізді таңдаңыз",g2:"немесе бәрін ретімен қарау ↓",g3:"Сіздің бизнесіңіз",g4:"Бұл не береді",g6:"Маған есептеу",g7:"Басқа бизнес",g8:"Не жасаймыз",ft:"Бизнеске арналған сайттар мен қосымшалар · Астана"};
 const KA={
  nic:[["Кафе мен мейрамханалар",["iiko-мен синхрондалған фото-мәзір","Үстел брондау және зал схемасы","Kaspi арқылы депозит, банкеттер","Үстелден QR-код арқылы тапсырыс"]],
@@ -723,11 +727,9 @@ function calc(){
   :`Hi! I'm interested in a project for “${NN[st.n]}”.\nPackage: ${T(P.n,L)}${sel.length?"\nAdd-ons: "+sel.map(a=>T(a.n,L)).join(", "):""}\nEstimate: ${$("t1").textContent} + ${$("t2").textContent} per month.\nVenue: `;
  save();
 }
-$("cp").onclick=async()=>{
- const b=$("cp"),old=b.textContent;
- try{await navigator.clipboard.writeText($("msg").value);b.textContent=W("Скопировано","Copied","Көшірілді")}
- catch(e){$("msg").select();b.textContent=W("Выделите и скопируйте","Select and copy","Белгілеп, көшіріңіз")}
- setTimeout(()=>b.textContent=old,1800);
+$("cp").onclick=()=>{
+ const t=$("msg").value,n=$("cpn");
+ try{navigator.clipboard.writeText(t).then(()=>{n.textContent=W("Заявка скопирована — вставьте её в чат с VEXON","Request copied — paste it into the VEXON chat","Өтінім көшірілді — VEXON чатына қойыңыз")}).catch(()=>{})}catch(e){}
 };
 
 /* language */
