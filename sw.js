@@ -1,5 +1,5 @@
 // VEXON: caches the site so the installed app opens fast and works offline.
-const CACHE = "vexon-v6";
+const CACHE = "vexon-v7";
 const FILES = [
   "./", "index.html", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png",
