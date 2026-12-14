@@ -212,6 +212,21 @@ radial-gradient(35% 45% at 8% 100%,light-dark(#00000008,#ffffff0a),transparent 7
 .pl li{padding:7px 0 7px 28px;position:relative;font-size:15px}
 .pl li::before{content:"";position:absolute;left:0;top:11px;width:16px;height:16px;border-radius:50%;border:1px solid var(--ac)}
 .pl li::after{content:"";position:absolute;left:6px;top:14px;width:4px;height:7px;border:solid var(--ac);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.vs{margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr);gap:20px;padding:17px 26px;border-top:1px solid var(--line);align-items:center;font-size:15px}
+.vr:first-child{border-top:0}
+.vr.vh{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding-top:20px;padding-bottom:14px}
+.vr.vh span:last-child{font-family:Michroma,sans-serif;letter-spacing:.2em;background:var(--chr);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:14px}
+.vr b{font-weight:600}
+.va{color:var(--mute);display:flex;gap:10px}
+.va::before{content:"✕";color:#ff6b6b99;flex:none}
+.vb{display:flex;gap:10px;color:var(--ink)}
+.vb::before{content:"✓";color:var(--ac);flex:none;font-weight:700}
+@media(max-width:700px){.vr{grid-template-columns:minmax(0,1fr);gap:7px;padding:16px 20px}.vr.vh{display:none}.vr b{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}}
+.adh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:16px 24px;border-bottom:1px solid var(--line)}
+.adh span{color:var(--mute);font-size:14px;margin-right:4px}
+.adh button{font:inherit;font-size:13px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer}
+.adh button.on{border-color:var(--ac);color:var(--ink);background:#ffffff0d}
 .adds{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .ad{display:flex;justify-content:space-between;gap:16px;padding:15px 24px;border-top:1px solid var(--line);font-size:15px;flex-wrap:wrap}
 .ad:first-child{border-top:0}
@@ -447,7 +462,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-bet
  </div>
 </section>
 
-<section class="band alt" id="prices">
+<section class="band alt" id="vs">
+ <div class="wrap">
+  <h2 data-i="x0">Почему не сайт за 30 000 ₸?</h2>
+  <p class="lead" data-i="x1">Дешёвый сайт — это страница, которую гость открыл и закрыл. Мы делаем систему, которая приносит брони и возвращает гостей. Считайте не цену сайта, а то, сколько он приносит.</p>
+  <div class="vs" id="vs"></div>
+ </div>
+</section>
+
+<section class="band" id="prices">
  <div class="wrap">
   <h2 data-i="r0">Пакеты и цены</h2>
   <p class="lead" data-i="r1">Ориентировочные цены. Точную сумму называем после короткого разговора о вашем заведении.</p>
@@ -457,7 +480,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-bet
  </div>
 </section>
 
-<section class="band" id="calc">
+<section class="band alt" id="calc">
  <div class="wrap">
   <h2 data-i="k0">Соберите свой проект</h2>
   <p class="lead" data-i="k1">Выберите пакет и дополнения — увидите примерную стоимость и готовую заявку, которую можно отправить нам в Telegram.</p>
@@ -487,7 +510,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-bet
  </div>
 </section>
 
-<section class="band alt" id="faq">
+<section class="band" id="faq">
  <div class="wrap">
   <h2 data-i="q0">Частые вопросы</h2>
   <div class="faq" id="fq"></div>
@@ -532,7 +555,7 @@ w0:"Who we build for",w1:"A feature set for each niche. Not a template, but a si
 f0:"What you get",f1:"Not just a business-card site but a system: guests find you, book, pay, and then come back.",f2:"Admin panel: menu and stop-list update from iiko automatically.",f3:"The same site on a computer.",
 v0:"What matters to us",s0:"How we work: a website in 7 days",s1:"You provide the materials and answer questions. We handle the rest.",s2:"An App Store and Google Play app takes 3–5 weeks: developer accounts and store review are needed.",
 r0:"Packages and pricing",r1:"Approximate prices. We give the exact figure after a short talk about your venue.",r2:"Domain and hosting are paid separately, at cost. Apple and Google developer accounts are registered to the venue.",
-k0:"Build your project",k1:"Pick a package and add-ons to see an estimate and a ready request you can send us on Telegram.",k2:"Your niche",k3:"Package",k4:"Add-ons",k5:"One-time",k6:"Support per month",k7:"Send request on Telegram",k9:"The request text is copied automatically — just paste it into the chat.",tgw:"Message on Telegram",waw:"Message on WhatsApp",wak:"Send on WhatsApp",k8:"Message on Instagram",
+k0:"Build your project",k1:"Pick a package and add-ons to see an estimate and a ready request you can send us on Telegram.",k2:"Your niche",k3:"Package",k4:"Add-ons",k5:"One-time",k6:"Support per month",k7:"Send request on Telegram",k9:"The request text is copied automatically — just paste it into the chat.",tgw:"Message on Telegram",x0:"Why not a 30,000 ₸ website?",x1:"A cheap site is a page a guest opens and closes. We build a system that brings bookings and brings guests back. Count what it earns, not what it costs.",waw:"Message on WhatsApp",wak:"Send on WhatsApp",k8:"Message on Instagram",
 q0:"Frequently asked questions",z0:"Let guests come to you",z1:"Message us — in 15 minutes we'll work out what your venue needs and name the timeline and price.",z2:"Estimate the cost",m1:"Your business",m2:"Sections",m3:"Why you need a website",g1:"Where do we start? Pick your business",g2:"or see everything in order ↓",g3:"Your business",g4:"What you get",g6:"Estimate for me",g7:"Another business",g8:"What we build",ft:"Websites and apps for business · Astana"};
 
 const T=(o,l)=>typeof o==="string"?o:o[l];
@@ -552,16 +575,16 @@ const NICHES=[
 
 const NB=[
  {rp:"g",ad:["iiko","map","qr"],b:{ru:["Брони приходят сами — даже ночью","Гости видят меню с фото ещё до визита","Возвращаем гостей рассылками и поздравлениями"],en:["Bookings arrive by themselves — even at night","Guests see the photo menu before they come","We bring guests back with broadcasts and greetings"],kk:["Брондар өздігінен келеді — түнде де","Қонақ мәзірді фотосуретпен алдын ала көреді","Таратылымдар мен құттықтаулар арқылы қонақтарды қайтарамыз"]}},
- {rp:"g",ad:["pre"],b:{ru:["Клиенты записываются без звонков","Напоминаем о продлении абонемента","Push о новых тренировках и акциях"],en:["Clients book without calling","We remind them to renew memberships","Push about new classes and offers"],kk:["Клиенттер қоңыраусыз жазылады","Абонементті ұзарту туралы еске саламыз","Жаңа жаттығулар мен акциялар туралы push"]}},
- {rp:"s",ad:["pre"],b:{ru:["Запись 24/7 без переписки","Меньше пустых окон у мастеров","Клиент сам возвращается через 4 недели"],en:["24/7 booking without chatting","Fewer empty slots for your masters","Clients come back after 4 weeks on their own"],kk:["Хат алмасусыз тәулік бойы жазылу","Шеберлердің бос уақыты азаяды","Клиент 4 аптадан кейін өзі қайтады"]}},
- {rp:"g",ad:["map","pre"],b:{ru:["Игрок видит свободные места до приезда","Предоплата брони — меньше неявок","Турниры собирают постоянных игроков"],en:["Players see free seats before they arrive","Prepaid bookings — fewer no-shows","Tournaments build a core of regulars"],kk:["Ойыншы келмес бұрын бос орындарды көреді","Брондау алдын ала төленеді — келмей қалу азаяды","Турнирлер тұрақты ойыншыларды жинайды"]}}];
-const SEC={why:["Зачем сайт","Why a website","Неге сайт"],mine:["Ваше решение","Your solution","Сіздің шешіміңіз"],what:["Для кого","Who it's for","Кімге"],features:["Возможности","Features","Мүмкіндіктер"],values:["Принципы","Principles","Қағидаттар"],how:["Как работаем","How we work","Қалай жұмыс істейміз"],prices:["Цены","Pricing","Бағалар"],calc:["Расчёт","Estimate","Есептеу"],faq:["Вопросы","FAQ","Сұрақтар"],go:["Связаться","Contact","Байланыс"]};
+ {rp:"g",ad:["abo","lk"],b:{ru:["Клиенты записываются без звонков","Напоминаем о продлении абонемента","Push о новых тренировках и акциях"],en:["Clients book without calling","We remind them to renew memberships","Push about new classes and offers"],kk:["Клиенттер қоңыраусыз жазылады","Абонементті ұзарту туралы еске саламыз","Жаңа жаттығулар мен акциялар туралы push"]}},
+ {rp:"s",ad:["yc","cert"],b:{ru:["Запись 24/7 без переписки","Меньше пустых окон у мастеров","Клиент сам возвращается через 4 недели"],en:["24/7 booking without chatting","Fewer empty slots for your masters","Clients come back after 4 weeks on their own"],kk:["Хат алмасусыз тәулік бойы жазылу","Шеберлердің бос уақыты азаяды","Клиент 4 аптадан кейін өзі қайтады"]}},
+ {rp:"g",ad:["cs","map","tour"],b:{ru:["Игрок видит свободные места до приезда","Предоплата брони — меньше неявок","Турниры собирают постоянных игроков"],en:["Players see free seats before they arrive","Prepaid bookings — fewer no-shows","Tournaments build a core of regulars"],kk:["Ойыншы келмес бұрын бос орындарды көреді","Брондау алдын ала төленеді — келмей қалу азаяды","Турнирлер тұрақты ойыншыларды жинайды"]}}];
+const SEC={why:["Зачем сайт","Why a website","Неге сайт"],mine:["Ваше решение","Your solution","Сіздің шешіміңіз"],what:["Для кого","Who it's for","Кімге"],features:["Возможности","Features","Мүмкіндіктер"],values:["Принципы","Principles","Қағидаттар"],how:["Как работаем","How we work","Қалай жұмыс істейміз"],vs:["Сравнение","Comparison","Салыстыру"],prices:["Цены","Pricing","Бағалар"],calc:["Расчёт","Estimate","Есептеу"],faq:["Вопросы","FAQ","Сұрақтар"],go:["Связаться","Contact","Байланыс"]};
 
 const FEAT=[
  {i:"web",t:{ru:"Сайт заведения",en:"Venue website"},l:{ru:["Свой домен и дизайн в стиле заведения","Меню или прайс с фото и ценами","Афиша событий с бронью на вечер","Рейтинг 2GIS, карта, контакты","Ставится на телефон как приложение"],en:["Your own domain and venue-style design","Menu or price list with photos","Events with booking for the night","2GIS rating, map, contacts","Installs on a phone like an app"]}},
  {i:"cal",t:{ru:"Бронь и запись",en:"Booking"},l:{ru:["Бронь стола, места или зоны","Схема зала: гость выбирает сам","Запись к мастеру или на тренировку","Каждая бронь — сразу в Telegram","Напоминание за 2 часа, лист ожидания"],en:["Book a table, seat or zone","Floor plan: guests choose","Appointments and classes","Every booking instantly in Telegram","Reminder 2 hours before, waitlist"]}},
  {i:"pay",t:{ru:"Оплата",en:"Payments"},l:{ru:["Счёт в Kaspi по номеру гостя","Автоматическая предоплата и депозит","Kaspi, карты, Apple Pay, Google Pay","Деньги сразу на счёт заведения"],en:["Kaspi invoice to the guest's number","Automatic prepayment and deposits","Kaspi, cards, Apple Pay, Google Pay","Money goes straight to the venue"]}},
- {i:"usr",t:{ru:"База гостей",en:"Guest base"},l:{ru:["Каждый гость сохраняется сам","Рассылки о событиях и акциях","Поздравление с днём рождения","«Давно не были» — возвращаем гостя","Отзывы: хорошие в 2GIS, плохие — вам"],en:["Every guest is saved automatically","Event and promo broadcasts","Birthday greetings","“We miss you” win-back messages","Reviews: good to 2GIS, bad to you"]}},
+ {i:"usr",t:{ru:"База гостей",en:"Guest base"},l:{ru:["Каждый гость сохраняется сам","Рассылки о событиях и акциях","Поздравление с днём рождения","«Давно не были» — возвращаем гостя","Просим отзыв в 2GIS, жалобы — сразу вам"],en:["Every guest is saved automatically","Event and promo broadcasts","Birthday greetings","“We miss you” win-back messages","We ask for a 2GIS review, complaints go straight to you"]}},
  {i:"chr",t:{ru:"Для владельца",en:"For the owner"},l:{ru:["Админка: меню, цены, фото, события","Меню и стоп-лист из iiko","Отчёт каждый понедельник в Telegram","Несколько филиалов в одной системе"],en:["Admin: menu, prices, photos, events","Menu and stop-list from iiko","Weekly report every Monday in Telegram","Several branches in one system"]}},
  {i:"app",pr:1,t:{ru:"Приложение в App Store и Google Play",en:"App Store & Google Play app"},l:{ru:["Всё то же самое плюс push-уведомления","Личный кабинет и история визитов","Бонусы, кэшбэк, уровни гостя","Баланс и пополнение через Kaspi"],en:["Everything above plus push notifications","Personal account and visit history","Bonuses, cashback, guest levels","Balance and Kaspi top-up"]}}];
 
@@ -588,12 +611,36 @@ const PLANS=[
   l:{ru:["Всё из «Гости»","Приложение iOS и Android","Push-уведомления","Бонусы, кэшбэк, личный кабинет","Онлайн-предоплата","Меню и стоп-лист из iiko"],en:["Everything in Guests","iOS and Android app","Push notifications","Bonuses, cashback, personal account","Online prepayment","Menu and stop-list from iiko"]}}];
 
 const ADDS=[
- {id:"iiko",n:{ru:"Подключение iiko",en:"iiko integration"},p:300000,from:1,no:"p"},
+ {id:"iiko",ni:[0],n:{ru:"Подключение iiko",en:"iiko integration"},p:300000,from:1,no:"p"},
  {id:"pre",n:{ru:"Онлайн-предоплата и депозит",en:"Online prepayment and deposits"},p:120000,from:1,no:"p"},
- {id:"map",n:{ru:"Схема зала с выбором места",en:"Floor plan with seat choice"},p:150000,from:1},
- {id:"qr",n:{ru:"Заказ по QR-коду со стола",en:"QR ordering from the table"},p:200000,from:1},
+ {id:"map",ni:[0,3],n:{ru:"Схема зала с выбором места",en:"Floor plan with seat choice"},p:150000,from:1},
+ {id:"qr",ni:[0,3],n:{ru:"Заказ по QR-коду со стола или места",en:"QR ordering from the table or seat",kk:"Үстелден немесе орыннан QR-код арқылы тапсырыс"},p:200000,from:1},
  {id:"br",n:{ru:"Ещё один филиал",en:"Another branch"},p:80000},
- {id:"lead",n:{ru:"Ведём за вас: афиша, рассылки, правки",en:"We run it for you: events, broadcasts, edits"},m:60000}];
+ {id:"lead",n:{ru:"Ведём за вас: афиша, рассылки, правки",en:"We run it for you: events, broadcasts, edits"},m:60000},
+ {id:"abo",ni:[1],n:{ru:"Продажа и продление абонементов онлайн",en:"Sell and renew memberships online",kk:"Абонементтерді онлайн сату және ұзарту"},p:150000,from:1},
+ {id:"lk",ni:[1],n:{ru:"Личный кабинет: остаток занятий, заморозка",en:"Member account: classes left, freeze",kk:"Жеке кабинет: қалған сабақтар, тоқтата тұру"},p:200000,from:1,no:"p"},
+ {id:"tr",ni:[1],n:{ru:"Страницы тренеров и запись на персональные",en:"Trainer pages and personal session booking",kk:"Жаттықтырушылар беттері және жеке жаттығуға жазылу"},p:80000},
+ {id:"trial",ni:[1],n:{ru:"Пробная тренировка: заявка и напоминания",en:"Trial session: sign-up and reminders",kk:"Сынақ жаттығуы: өтінім және еске салулар"},p:60000},
+ {id:"crm",ni:[1],n:{ru:"Подключение CRM клуба (1С:Фитнес клуб и др.)",en:"Club CRM integration (1C:Fitness Club etc.)",kk:"Клуб CRM-ін қосу (1С:Фитнес клуб және т.б.)"},p:300000,from:1},
+ {id:"yc",ni:[2],n:{ru:"Подключение YCLIENTS или DIKIDI",en:"YCLIENTS or DIKIDI integration",kk:"YCLIENTS немесе DIKIDI қосу"},p:150000,from:1},
+ {id:"cert",ni:[2],n:{ru:"Подарочные сертификаты с оплатой онлайн",en:"Gift certificates paid online",kk:"Онлайн төлемі бар сыйлық сертификаттары"},p:120000},
+ {id:"port",ni:[2],n:{ru:"Портфолио работ каждого мастера",en:"Portfolio for every master",kk:"Әр шебердің жұмыс портфолиосы"},p:60000},
+ {id:"pk",ni:[2],n:{ru:"Абонементы и пакеты услуг",en:"Service bundles and passes",kk:"Абонементтер мен қызмет пакеттері"},p:100000},
+ {id:"cs",ni:[3],n:{ru:"Подключение клубной системы (Langame, SmartShell и др.)",en:"Club system integration (Langame, SmartShell etc.)",kk:"Клуб жүйесін қосу (Langame, SmartShell және т.б.)"},p:300000,from:1},
+ {id:"top",ni:[3],n:{ru:"Пополнение баланса и пакеты часов онлайн",en:"Online top-ups and hour packages",kk:"Балансты толтыру және сағат пакеттері онлайн"},p:150000,from:1},
+ {id:"tour",ni:[3],n:{ru:"Турниры: регистрация команд и взнос онлайн",en:"Tournaments: team sign-up and online entry fee",kk:"Турнирлер: командаларды тіркеу және онлайн жарна"},p:120000},
+ {id:"ref",ni:[3],n:{ru:"«Приведи друга» и бонусы за часы",en:"“Bring a friend” and bonuses for hours",kk:"«Досыңды әкел» және сағаттар үшін бонустар"},p:100000,no:"p"}];
+const AV=()=>[...ADDS.filter(a=>a.ni&&a.ni.includes(st.n)),...ADDS.filter(a=>!a.ni)];
+
+const VS=[
+ {t:{ru:"Что получаете",en:"What you get",kk:"Не аласыз"},a:{ru:"Страница-визитка по шаблону",en:"A template business-card page",kk:"Үлгі бойынша сайт-визитка"},b:{ru:"Система: бронь, оплата, база гостей",en:"A system: booking, payments, guest base",kk:"Жүйе: бронь, төлем, қонақтар базасы"}},
+ {t:{ru:"Бронь",en:"Booking",kk:"Бронь"},a:{ru:"«Позвоните нам» или форма на почту",en:"“Call us” or a form to email",kk:"«Қоңырау шалыңыз» немесе поштаға форма"},b:{ru:"Сразу в Telegram, гостю — напоминание",en:"Straight to Telegram, the guest gets a reminder",kk:"Бірден Telegram-ға, қонаққа — еске салу"}},
+ {t:{ru:"Оплата",en:"Payments",kk:"Төлем"},a:{ru:"Нет",en:"None",kk:"Жоқ"},b:{ru:"Kaspi, предоплата и депозит",en:"Kaspi, prepayment and deposits",kk:"Kaspi, алдын ала төлем және депозит"}},
+ {t:{ru:"Гости",en:"Guests",kk:"Қонақтар"},a:{ru:"Пришли один раз и забылись",en:"Come once and are forgotten",kk:"Бір рет келді де, ұмытылды"},b:{ru:"База гостей, рассылки, дни рождения",en:"Guest base, broadcasts, birthdays",kk:"Қонақтар базасы, хабарламалар, туған күндер"}},
+ {t:{ru:"Дизайн",en:"Design",kk:"Дизайн"},a:{ru:"Шаблон, как у десятков других",en:"A template like dozens of others",kk:"Ондаған басқалар сияқты үлгі"},b:{ru:"В стиле вашего заведения, под телефон",en:"In your venue's style, made for phones",kk:"Мекемеңіздің стилінде, телефонға лайық"}},
+ {t:{ru:"Языки",en:"Languages",kk:"Тілдер"},a:{ru:"Обычно только русский",en:"Usually Russian only",kk:"Әдетте тек орысша"},b:{ru:"Русский, казахский, английский",en:"Russian, Kazakh, English",kk:"Орысша, қазақша, ағылшынша"}},
+ {t:{ru:"После запуска",en:"After launch",kk:"Іске қосқаннан кейін"},a:{ru:"Исполнителя не найти",en:"The freelancer disappears",kk:"Орындаушыны таба алмайсыз"},b:{ru:"Поддержка, правки за день, отчёт по понедельникам",en:"Support, same-day edits, Monday reports",kk:"Қолдау, бір күнде түзету, дүйсенбілік есеп"}},
+ {t:{ru:"Чьё всё",en:"Who owns it",kk:"Кімдікі"},a:{ru:"Часто оформлено на исполнителя",en:"Often registered to the freelancer",kk:"Көбіне орындаушының атында"},b:{ru:"Домен и база гостей — ваши",en:"Domain and guest base are yours",kk:"Домен мен қонақтар базасы — сіздікі"}}];
 
 const FAQ=[
  {q:{ru:"Сколько времени занимает запуск?",en:"How long does launch take?"},a:{ru:"Сайт — от 7 дней, пакет «Гости» — 10–14 дней. Приложение в App Store и Google Play — 3–5 недель: нужно оформить аккаунты разработчика и пройти проверку магазинов.",en:"A website takes from 7 days, the Guests package 10–14 days. An App Store and Google Play app takes 3–5 weeks: developer accounts and store review are needed."}},
@@ -617,7 +664,7 @@ w0:"Кімге жасаймыз",w1:"Әр салаға — өз функциял
 f0:"Сізде не болады",f1:"Жай сайт-визитка емес, жүйе: қонақ табады, брондайды, төлейді, сосын қайта келеді.",f2:"Әкімші панелі: мәзір мен стоп-лист iiko-дан өзі жаңарады.",f3:"Сол сайт компьютерде.",
 v0:"Біз үшін ең маңыздысы",s0:"Қалай жұмыс істейміз: сайт 7 күнде",s1:"Сіз материалдарды бересіз және сұрақтарға жауап бересіз. Қалғаны — бізде.",s2:"App Store мен Google Play-дегі қосымша — 3–5 апта: әзірлеуші аккаунттары мен дүкендердің тексеруі қажет.",
 r0:"Пакеттер мен бағалар",r1:"Бағалар шамамен берілген. Нақты соманы мекемеңіз туралы қысқа әңгімеден кейін айтамыз.",r2:"Домен мен хостинг өзіндік құны бойынша бөлек төленеді. Apple мен Google әзірлеуші аккаунттары мекеменің атына рәсімделеді.",
-k0:"Жобаңызды құрастырыңыз",k1:"Пакет пен қосымшаларды таңдаңыз — шамамен құнын және бізге Telegram-ға жіберуге болатын дайын өтінімді көресіз.",k2:"Сіздің салаңыз",k3:"Пакет",k4:"Қосымшалар",k5:"Бір реттік",k6:"Айлық қолдау",k7:"Өтінімді Telegram-ға жіберу",k9:"Өтінім мәтіні өзі көшіріледі — оны чатқа қойыңыз.",tgw:"Telegram-ға жазу",waw:"WhatsApp-қа жазу",wak:"WhatsApp-қа жіберу",k8:"Instagram-ға жазу",
+k0:"Жобаңызды құрастырыңыз",k1:"Пакет пен қосымшаларды таңдаңыз — шамамен құнын және бізге Telegram-ға жіберуге болатын дайын өтінімді көресіз.",k2:"Сіздің салаңыз",k3:"Пакет",k4:"Қосымшалар",k5:"Бір реттік",k6:"Айлық қолдау",k7:"Өтінімді Telegram-ға жіберу",k9:"Өтінім мәтіні өзі көшіріледі — оны чатқа қойыңыз.",tgw:"Telegram-ға жазу",x0:"Неге 30 000 ₸-лік сайт емес?",x1:"Арзан сайт — қонақ ашып, жауып тастайтын бет. Біз бронь әкелетін және қонақтарды қайтаратын жүйе жасаймыз. Сайттың бағасын емес, қанша әкелетінін есептеңіз.",waw:"WhatsApp-қа жазу",wak:"WhatsApp-қа жіберу",k8:"Instagram-ға жазу",
 q0:"Жиі қойылатын сұрақтар",z0:"Қонақтар сізге келсін",z1:"Бізге жазыңыз — 15 минутта мекемеңізге не қажет екенін анықтап, мерзімі мен бағасын айтамыз.",z2:"Құнын есептеу",m1:"Сіздің бизнесіңіз",m2:"Бөлімдер",m3:"Сайт не үшін керек",g1:"Неден бастаймыз? Бизнесіңізді таңдаңыз",g2:"немесе бәрін ретімен қарау ↓",g3:"Сіздің бизнесіңіз",g4:"Бұл не береді",g6:"Маған есептеу",g7:"Басқа бизнес",g8:"Не жасаймыз",ft:"Бизнеске арналған сайттар мен қосымшалар · Астана"};
 const KA={
  nic:[["Кафе мен мейрамханалар",["iiko-мен синхрондалған фото-мәзір","Үстел брондау және зал схемасы","Kaspi арқылы депозит, банкеттер","Үстелден QR-код арқылы тапсырыс"]],
@@ -627,7 +674,7 @@ const KA={
  feat:[["Мекеме сайты",["Өз доменіңіз, мекеме стиліндегі дизайн","Фотосы мен бағасы бар мәзір немесе прайс","Кешке брондауы бар іс-шаралар афишасы","2GIS рейтингі, карта, байланыс","Телефонға қосымша сияқты орнатылады"]],
   ["Бронь және жазылу",["Үстелді, орынды немесе аймақты брондау","Зал схемасы: қонақ өзі таңдайды","Шеберге немесе жаттығуға жазылу","Әр бронь — бірден Telegram-ға","2 сағат бұрын еске салу, күту тізімі"]],
   ["Төлем",["Қонақтың нөміріне Kaspi шоты","Автоматты алдын ала төлем және депозит","Kaspi, карталар, Apple Pay, Google Pay","Ақша бірден мекеменің шотына"]],
-  ["Қонақтар базасы",["Әр қонақ өзі сақталады","Іс-шаралар мен акциялар туралы хабарламалар","Туған күнімен құттықтау","«Көптен келмедіңіз» — қонақты қайтарамыз","Пікірлер: жақсысы 2GIS-ке, жаманы — сізге"]],
+  ["Қонақтар базасы",["Әр қонақ өзі сақталады","Іс-шаралар мен акциялар туралы хабарламалар","Туған күнімен құттықтау","«Көптен келмедіңіз» — қонақты қайтарамыз","2GIS-те пікір сұраймыз, шағымдар — бірден сізге"]],
   ["Иесі үшін",["Әкімші панелі: мәзір, баға, фото, іс-шаралар","iiko-дан мәзір мен стоп-лист","Әр дүйсенбі Telegram-ға есеп","Бірнеше филиал бір жүйеде"]],
   ["App Store мен Google Play-дегі қосымша",["Бәрі сол, оған қоса push-хабарламалар","Жеке кабинет және келу тарихы","Бонустар, кэшбэк, қонақ деңгейлері","Баланс және Kaspi арқылы толтыру"]]],
  pri:[["Сайт емес, нәтиже","Броньдарды, қайта келулерді және пікірлерді санап, әр апта сізге көрсетеміз."],["Жылдам","Сайтты 7 күннен бастап іске қосамыз. Түзетулер — бір күн ішінде."],["Ақша — сіздікі","Қонақтардың төлемдері бізге емес, бірден мекеменің шотына түседі."],["Бәрі сіздің атыңызда","Домен, аккаунттар және қонақтар базасы мекемеге тиесілі."],["Біз жақынбыз","Астанада жұмыс істейміз, Telegram мен Instagram-да байланыстамыз."]],
@@ -635,7 +682,7 @@ const KA={
  plans:[["Старт","Сізді тауып, брондауы үшін.","7 күннен бастап",["Өз доменіңіздегі, өз стиліңіздегі сайт","Фотосы бар мәзір немесе прайс","Онлайн-бронь немесе жазылу","Броньдар мен жазылулар Telegram-ға","Карта, 2GIS, байланыс, Instagram","Мәзір мен бағаларға арналған әкімші панелі"]],
   ["Қонақтар","Қонақтар қайта келуі үшін.","10–14 күн",["«Старт» пакетіндегінің бәрі","Қонақтар базасы","Афиша мен акциялар туралы хабарламалар","Туған күндер және «көптен келмедіңіз»","Келгеннен кейін 2GIS-те пікір","Бронь үшін Kaspi шоты","Әр дүйсенбі есеп"]],
   ["Премиум","Желілер мен клубтарға жеке қосымша.","3–5 апта",["«Қонақтар» пакетіндегінің бәрі","iOS және Android қосымшасы","Push-хабарламалар","Бонустар, кэшбэк, жеке кабинет","Онлайн алдын ала төлем","iiko-дан мәзір мен стоп-лист"]]],
- adds:["iiko қосу","Онлайн алдын ала төлем және депозит","Орын таңдауы бар зал схемасы","Үстелден QR-код арқылы тапсырыс","Тағы бір филиал","Біз жүргіземіз: афиша, хабарламалар, түзетулер"],
+ adds:["iiko қосу","Онлайн алдын ала төлем және депозит","Орын таңдауы бар зал схемасы","","Тағы бір филиал","Біз жүргіземіз: афиша, хабарламалар, түзетулер"],
  faq:[["Іске қосу қанша уақыт алады?","Сайт — 7 күннен бастап, «Қонақтар» пакеті — 10–14 күн. App Store мен Google Play-дегі қосымша — 3–5 апта: әзірлеуші аккаунттарын рәсімдеп, дүкендердің тексеруінен өту керек."],
   ["Алдын ала төлем ақшасы қайда түседі?","Kaspi немесе банктің төлем жүйесі арқылы бірден мекеменің шотына. Біз ақшаңызды ұстамаймыз және қонақтардың карта деректерін көрмейміз."],
   ["Бізде iiko / DIKIDI / YCLIENTS бар. Бұл мәселе ме?","Керісінше. Қазір қолданып жүргеніңізді қосамыз: iiko-дан мәзір, DIKIDI немесе YCLIENTS-тен жазылу. Қызметкерлерге қайта үйренудің қажеті жоқ."],
@@ -648,7 +695,7 @@ FEAT.forEach((f,i)=>{f.t.kk=KA.feat[i][0];f.l.kk=KA.feat[i][1]});
 PRI.forEach((p,i)=>{p.t.kk=KA.pri[i][0];p.p.kk=KA.pri[i][1]});
 STEPS.forEach((s,i)=>{s.d.kk=KA.steps[i][0];s.t.kk=KA.steps[i][1]});
 PLANS.forEach((p,i)=>{p.n.kk=KA.plans[i][0];p.s.kk=KA.plans[i][1];p.d.kk=KA.plans[i][2];p.l.kk=KA.plans[i][3]});
-ADDS.forEach((a,i)=>{a.n.kk=KA.adds[i]});
+ADDS.forEach((a,i)=>{if(!a.n.kk)a.n.kk=KA.adds[i]});
 FAQ.forEach((f,i)=>{f.q.kk=KA.faq[i][0];f.a.kk=KA.faq[i][1]});
 const DICT={en:EN,kk:KK};
 const W=(r,e,k)=>L==="ru"?r:L==="en"?e:k;
@@ -714,7 +761,7 @@ function render(){
  const mo=W(" в месяц"," / month"," айына"),take=W("Выбрать","Choose","Таңдау"),F=(x,f)=>f?fr(x):x;
  $("plans").innerHTML=PLANS.map(p=>`<div class="pl${p.hot?" hot":""}">${p.hot?`<span class="tag">${W("Чаще всего берут","Most popular","Ең танымал")}</span>`:""}<h3>${T(p.n,L)}</h3><div class="sub">${T(p.s,L)} · ${T(p.d,L)}</div><div class="pr">${F(fmt(p.p),p.from)}</div><div class="mo">+ ${F(fmt(p.m),p.from)}${mo}</div><ul>${T(p.l,L).map(x=>`<li>${x}</li>`).join("")}</ul><a class="btn ${p.hot?"p":"g"}" href="#calc" data-plan="${p.id}">${take}</a></div>`).join("");
  document.querySelectorAll("[data-plan]").forEach(a=>a.onclick=()=>{st.p=a.dataset.plan;calc()});
- $("adds").innerHTML=ADDS.map(a=>`<div class="ad"><span>${T(a.n,L)}</span><b>${a.p?F(fmt(a.p),a.from):fmt(a.m)+mo}</b></div>`).join("");
+ $("vs").innerHTML=`<div class="vr vh"><span></span><span>${W("Сайт за 30 000 ₸","30,000 ₸ site","30 000 ₸-лік сайт")}</span><span>VEXON</span></div>`+VS.map(v=>`<div class="vr"><b>${T(v.t,L)}</b><span class="va">${T(v.a,L)}</span><span class="vb">${T(v.b,L)}</span></div>`).join("");
  $("fq").innerHTML=FAQ.map(f=>`<details><summary>${T(f.q,L)}</summary><p>${T(f.a,L)}</p></details>`).join("");
  calc();
 }
@@ -724,7 +771,10 @@ function calc(){
  $("kn").querySelectorAll("button").forEach(b=>b.onclick=()=>{st.n=+b.dataset.k;calc()});
  $("kp").innerHTML=PLANS.map(p=>`<button class="${p.id===st.p?"on":""}" data-k="${p.id}">${T(p.n,L)}</button>`).join("");
  $("kp").querySelectorAll("button").forEach(b=>b.onclick=()=>{st.p=b.dataset.k;calc()});
- const av=ADDS.filter(a=>a.no!==st.p);st.a=st.a.filter(id=>av.some(a=>a.id===id));
+ const mo2=W(" в месяц"," / month"," айына");
+ $("adds").innerHTML=`<div class="adh"><span>${W("Дополнения для:","Add-ons for:","Қосымшалар:")}</span>${NN.map((n,i)=>`<button class="${i===st.n?"on":""}" data-an="${i}">${n}</button>`).join("")}</div>`+AV().map(a=>`<div class="ad"><span>${T(a.n,L)}</span><b>${a.p?(a.from?fr(fmt(a.p)):fmt(a.p)):fmt(a.m)+mo2}</b></div>`).join("");
+ $("adds").querySelectorAll("[data-an]").forEach(b=>b.onclick=()=>{st.n=+b.dataset.an;calc()});
+ const av=AV().filter(a=>a.no!==st.p);st.a=st.a.filter(id=>av.some(a=>a.id===id));
  const mo=W("/мес","/mo","/ай");
  $("ka").innerHTML=av.map(a=>`<label class="opt"><input type="checkbox" id="a_${a.id}" ${st.a.includes(a.id)?"checked":""}><span>${T(a.n,L)}</span><em>${a.p?fmt(a.p):fmt(a.m)+mo}</em></label>`).join("");
  av.forEach(a=>$("a_"+a.id).onchange=e=>{st.a=e.target.checked?[...st.a,a.id]:st.a.filter(x=>x!==a.id);calc()});
@@ -792,7 +842,7 @@ new MutationObserver(flow).observe(document.body,{attributes:true,attributeFilte
 function reveal(){
  if(!("IntersectionObserver" in window))return;
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px",threshold:.08});
- document.querySelectorAll("section.band:not(.hero) h2,section.band:not(.hero) .lead,.pain>div,.turn,.nc,.fc,.shot,.pri>div,.st,.pl,.adds,.cbox,details,.mi-im,.mi-g,.mi-p").forEach(el=>{
+ document.querySelectorAll("section.band:not(.hero) h2,section.band:not(.hero) .lead,.pain>div,.turn,.nc,.fc,.shot,.pri>div,.st,.pl,.adds,.vs,.cbox,details,.mi-im,.mi-g,.mi-p").forEach(el=>{
   const i=[...el.parentNode.children].indexOf(el);el.style.transitionDelay=Math.min(i,5)*70+"ms";el.classList.add("rv");io.observe(el)});
 }
 
