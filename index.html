@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#06070c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="VEXON">
+<title>VEXON — сайты и приложения</title>
+<meta name="claude:search" content="Сайт студии VEXON, которая делает сайты и мобильные приложения для кафе, ресторанов, фитнес-залов, салонов и компьютерных клубов. Можно попробовать живую демо-бронь с уведомлением в Telegram, посмотреть возможности, пакеты с ценами в тенге и собрать свою заявку в калькуляторе. Тёмная и светлая тема, русский, казахский и английский язык; похоже на лендинг веб-студии или digital-агентства.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+--bg:light-dark(#f4f6fb,#06070c);--bg2:light-dark(#ffffff,#0b0e1a);--card:light-dark(#ffffff,#10142a);
+--line:light-dark(#dde3f0,#1c2244);--ink:light-dark(#0a0d18,#eef1ff);--mute:light-dark(#566079,#98a2c3);
+--blue:#2f6bff;--blue2:light-dark(#1d55e8,#6b95ff);--soft:light-dark(#e8efff,#131c3d);--ok:light-dark(#0f9d63,#3ddc97);
+--sh:light-dark(0 10px 30px #1b2a5a1a,0 10px 40px #0008)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;transition:background .3s,color .3s}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.08;margin:0;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5.2vw,62px)}
+h2{font-size:clamp(28px,3.6vw,46px)}
+h3{font-size:19px;line-height:1.25}
+p{margin:0}
+.band{padding:clamp(56px,8vw,110px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);font-size:clamp(16px,1.6vw,19px);max-width:62ch;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:14px;border:0;font:700 16px Manrope,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--blue);color:#fff;box-shadow:0 10px 30px #2f6bff55}
+.btn.g{background:var(--soft);color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue2);outline-offset:3px}
+.x{color:var(--blue)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hd{max-width:1240px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top,0px)) max(5vw,16px,env(safe-area-inset-right,0px)) 12px max(5vw,16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:18px}
+.logo{font:800 24px Unbounded,sans-serif;text-decoration:none;letter-spacing:.02em}
+nav{display:flex;gap:22px;margin-left:auto}
+nav a{text-decoration:none;color:var(--mute);font-weight:600;font-size:15px}
+nav a:hover{color:var(--ink)}
+.tg{display:flex;gap:8px;align-items:center;margin-left:8px}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;color:var(--mute);font:700 14px Manrope;min-width:44px;height:38px;border-radius:9px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.ic{width:44px;height:44px;border-radius:12px;border:0;background:var(--soft);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.ic svg{width:20px;height:20px}
+.hd .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media(max-width:980px){nav{display:none}.tg{margin-left:auto}}
+@media(max-width:560px){.hd .btn{display:none}.logo{font-size:20px}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:
+radial-gradient(60% 70% at 78% 40%,#2f6bff40,transparent 70%),
+radial-gradient(40% 50% at 10% 100%,#2f6bff22,transparent 70%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--blue);display:block}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+/* phone demo */
+.demo{position:relative;display:flex;justify-content:center;padding:10px 0 20px}
+.phone{width:300px;max-width:78vw;aspect-ratio:9/18.6;background:#05060a;border-radius:46px;padding:11px;box-shadow:0 30px 80px #0007,inset 0 0 0 2px #2a3050;position:relative}
+.scr{width:100%;height:100%;border-radius:36px;overflow:hidden;background:#0f0d0b;color:#f3ece2;position:relative;display:flex;flex-direction:column}
+.scr .ph{height:42%;background:url(img/cafe_home.webp) center 18%/cover;position:relative}
+.scr .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#0f0d0b)}
+.scr .bd{padding:0 16px 16px;margin-top:-34px;position:relative;display:flex;flex-direction:column;gap:10px;flex:1}
+.scr .nm{font:700 22px Georgia,serif;font-style:italic}
+.scr .lb{font-size:12px;color:#b9ad9c}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.row button{flex:1;min-width:0;height:34px;border-radius:10px;border:1px solid #3a322a;background:#1a1612;color:#e9dfd1;font:600 13px Manrope;cursor:pointer}
+.row button.on{background:#d8b26a;color:#1a1208;border-color:#d8b26a}
+.go{margin-top:auto;height:46px;border-radius:14px;border:0;background:#d8b26a;color:#1a1208;font:800 15px Manrope;cursor:pointer}
+.okv{position:absolute;inset:0;background:#0f0d0bf2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.okv.on{opacity:1;pointer-events:auto}
+.okv b{width:64px;height:64px;border-radius:50%;background:#d8b26a;color:#1a1208;display:grid;place-items:center;font-size:30px}
+.tgf{position:absolute;right:-6px;top:8%;width:270px;max-width:62vw;display:flex;flex-direction:column;gap:10px;z-index:2}
+@media(max-width:900px){.tgf{right:0}}
+.nt{background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:var(--sh);font-size:13px;line-height:1.45;animation:pop .45s cubic-bezier(.2,1.3,.4,1)}
+.nt .t{display:flex;align-items:center;gap:8px;font-weight:800;font-size:12px;color:var(--mute);margin-bottom:4px}
+.nt .t svg{width:18px;height:18px}
+.nt.new{border-color:var(--blue)}
+@keyframes pop{from{transform:translateY(-12px) scale(.96);opacity:0}}
+.hint{position:absolute;left:0;bottom:0;font-size:13px;color:var(--mute)}
+@media(max-width:600px){.tgf{position:static;width:100%;max-width:none;margin-top:16px}.demo{flex-direction:column;align-items:center}.hint{position:static;margin-top:8px}}
+
+/* problem */
+.pain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+@media(max-width:800px){.pain{grid-template-columns:minmax(0,1fr)}}
+.pain div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.pain s{display:block;text-decoration:none;font:700 15px Unbounded;color:#ff5a6a;margin-bottom:10px}
+.pain p{color:var(--mute)}
+.pain b{color:var(--ink)}
+.turn{margin-top:26px;background:var(--blue);color:#fff;border-radius:22px;padding:26px 30px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;font:700 clamp(18px,2vw,24px)/1.3 Unbounded}
+
+/* niches */
+.alt{background:var(--bg2)}
+.nic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+@media(max-width:1050px){.nic{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.nic{grid-template-columns:minmax(0,1fr)}}
+.nc{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.nc .im{height:250px;background:#0b0d16;overflow:hidden;display:flex;justify-content:center;padding-top:22px}
+.nc .im img{width:68%;border-radius:22px 22px 0 0;box-shadow:0 -6px 30px #0006}
+.nc .tx{padding:20px 22px 24px}
+.nc ul{margin:12px 0 0;padding:0;list-style:none;color:var(--mute);font-size:15px}
+.nc li{padding:4px 0 4px 20px;position:relative}
+.nc li::before{content:"";position:absolute;left:0;top:12px;width:8px;height:8px;border-radius:2px;background:var(--blue)}
+.club{width:68%;background:#0d0f17;border-radius:22px 22px 0 0;padding:16px 14px;color:#dfe5ff;font-size:11px}
+.club b{display:block;font:700 13px Unbounded;margin-bottom:4px;color:#c7ff3d}
+.seats{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:10px}
+.seats i{aspect-ratio:1;border-radius:4px;background:#2a2f45}
+.seats i.f{background:#c7ff3d}
+.seats i.m{background:#2f6bff}
+
+/* features */
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+@media(max-width:950px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.fg{grid-template-columns:minmax(0,1fr)}}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.fc .ih{width:46px;height:46px;border-radius:14px;background:var(--soft);color:var(--blue2);display:grid;place-items:center;margin-bottom:16px}
+.fc .ih svg{width:24px;height:24px}
+.fc ul{margin:12px 0 0;padding:0;list-style:none}
+.fc li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.fc li:first-child{border-top:0}
+.fc.pr{background:linear-gradient(160deg,#1b3fb8,#2f6bff);color:#fff;border:0}
+.fc.pr .ih{background:#ffffff26;color:#fff}
+.fc.pr li{border-color:#ffffff2e}
+.shots{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;margin-top:18px}
+@media(max-width:800px){.shots{grid-template-columns:minmax(0,1fr)}}
+.shot{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.shot img{width:100%}
+.shot p{padding:14px 18px;color:var(--mute);font-size:14px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+
+/* priorities */
+.pri{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:40px}
+@media(max-width:1000px){.pri{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pri{grid-template-columns:minmax(0,1fr)}}
+.pri div{border-top:3px solid var(--blue);padding-top:16px}
+.pri h3{font-size:17px}
+.pri p{color:var(--mute);font-size:15px;margin-top:8px}
+
+/* steps */
+.steps{margin-top:40px;display:grid;gap:10px}
+.st{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:600px){.st{grid-template-columns:minmax(0,1fr);gap:6px}}
+.st .d{font:700 14px Unbounded;color:var(--blue2)}
+.st .bar{position:relative;height:auto;min-height:56px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;align-items:center;padding:10px 16px}
+.st .bar i{position:absolute;top:0;bottom:0;background:var(--soft)}
+.st .bar span{position:relative;font-size:15px}
+.st .bar b{font-weight:800}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px;align-items:stretch}
+@media(max-width:950px){.plans{grid-template-columns:minmax(0,1fr)}}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px;display:flex;flex-direction:column}
+.pl.hot{background:#0d1640;color:#fff;border:2px solid var(--blue);box-shadow:0 20px 60px #2f6bff33}
+.pl .tag{align-self:flex-start;background:var(--blue);color:#fff;font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.pl .pr{font:800 clamp(25px,3vw,36px) Unbounded;margin-top:14px}
+.pl .mo{color:var(--mute);font-weight:600;margin-top:4px}
+.pl.hot .mo,.pl.hot .sub{color:#b8c6ff}
+.pl .sub{color:var(--mute);font-size:15px;margin-top:10px}
+.pl ul{list-style:none;padding:0;margin:18px 0 22px;flex:1}
+.pl li{padding:7px 0 7px 28px;position:relative;font-size:15px}
+.pl li::before{content:"";position:absolute;left:0;top:11px;width:16px;height:16px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E")}
+.adds{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.ad{display:flex;justify-content:space-between;gap:16px;padding:14px 22px;border-top:1px solid var(--line);font-size:15px;flex-wrap:wrap}
+.ad:first-child{border-top:0}
+.ad b{font-weight:800;white-space:nowrap}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-top:40px}
+@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.cbox h3{margin-bottom:12px}
+.opt{display:flex;gap:12px;align-items:center;min-height:48px;padding:8px 12px;border-radius:12px;cursor:pointer;font-size:15px}
+.opt:hover{background:var(--soft)}
+.opt input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.opt span{flex:1}
+.opt em{font-style:normal;color:var(--mute);font-size:14px;white-space:nowrap}
+.sel{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.sel button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;min-height:44px;padding:0 16px;font:700 15px Manrope;cursor:pointer}
+.sel button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.tot{background:#0d1640;color:#fff;border:0;display:flex;flex-direction:column;gap:14px}
+.tot .big{font:800 clamp(30px,3.4vw,42px) Unbounded}
+.tot .sm{color:#b8c6ff}
+.tot textarea{width:100%;min-height:130px;border-radius:14px;border:1px solid #2c3a78;background:#091033;color:#dfe6ff;font:15px/1.5 Manrope;padding:12px;resize:vertical}
+
+/* faq */
+.faq{margin-top:36px;display:grid;gap:10px;max-width:900px}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 22px}
+summary{cursor:pointer;font-weight:800;font-size:17px;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font:700 22px Unbounded;color:var(--blue2)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);padding-bottom:18px}
+
+/* final */
+.fin{background:var(--blue);color:#fff;text-align:center}
+.fin .lead{color:#dbe5ff;margin-inline:auto}
+.fin .btn.w{background:#fff;color:#0d1640}
+.fin .btn.o{background:#ffffff22;color:#fff}
+footer{padding:34px max(5vw,16px);border-top:1px solid var(--line);background:var(--bg)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="hd">
+  <a class="logo" href="#top" aria-label="VEXON">VE<span class="x">X</span>ON</a>
+  <nav>
+   <a href="#what" data-i="n1">Что делаем</a>
+   <a href="#features" data-i="n2">Возможности</a>
+   <a href="#how" data-i="n3">Как работаем</a>
+   <a href="#prices" data-i="n4">Цены</a>
+   <a href="#faq" data-i="n5">Вопросы</a>
+  </nav>
+  <div class="tg">
+   <div class="seg" role="group" aria-label="Language"><button id="lru" class="on">RU</button><button id="lkk">KZ</button><button id="len">EN</button></div>
+   <button class="ic" id="thm" aria-label="Тема"></button>
+  </div>
+  <a class="btn p" href="#calc" data-i="hb">Обсудить проект</a>
+ </div>
+</header>
+
+<section class="band hero" id="top">
+ <div class="wrap">
+  <div>
+   <h1 data-i="h1">Сайты и приложения, которые приводят гостей</h1>
+   <p class="lead" data-i="h2">Делаем для кафе, ресторанов, фитнес-залов, салонов и компьютерных клубов: онлайн-бронь, меню, оплата через Kaspi и база гостей, которая сама возвращает людей к вам.</p>
+   <div class="chips">
+    <span class="chip"><i></i><span data-i="c1">Запуск от 7 дней</span></span>
+    <span class="chip"><i></i><span data-i="c2">Брони сразу в Telegram</span></span>
+    <span class="chip"><i></i><span data-i="c3">Меню из iiko</span></span>
+    <span class="chip"><i></i><span data-i="c4">Оплата через Kaspi</span></span>
+   </div>
+   <div class="cta">
+    <a class="btn p" href="#calc" data-i="b1">Рассчитать стоимость</a>
+    <a class="btn g" href="#prices" data-i="b2">Смотреть цены</a>
+   </div>
+  </div>
+  <div class="demo">
+   <div class="phone">
+    <div class="scr">
+     <div class="ph"></div>
+     <div class="bd">
+      <div class="nm">Mira bistro</div>
+      <div class="lb" data-i="d1">Когда?</div>
+      <div class="row" id="dd"></div>
+      <div class="lb" data-i="d2">Время</div>
+      <div class="row" id="dt"></div>
+      <div class="lb" data-i="d3">Гостей</div>
+      <div class="row" id="dg"></div>
+      <button class="go" id="book" data-i="d4">Забронировать стол</button>
+     </div>
+     <div class="okv" id="okv"><b>✓</b><div style="font:700 18px Georgia,serif" data-i="d5">Стол забронирован</div><div class="lb" id="oktx"></div></div>
+    </div>
+   </div>
+   <div class="tgf" id="tgf"></div>
+   <div class="hint" data-i="d6">Нажмите «Забронировать» — так бронь приходит администратору</div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="why">
+ <div class="wrap">
+  <h2 data-i="p0">Почему у вас до сих пор нет сайта?</h2>
+  <p class="lead" data-i="p1">Гость выбирает, куда пойти, с телефона за пару минут. Если вас трудно найти и забронировать — он уходит туда, где это просто.</p>
+  <div class="pain">
+   <div><s data-i="p2">Меню в PDF</s><p data-i="p3">Файл на 28 МБ грузится минуту, цены устарели, фото нет. <b>Гость закрывает и ищет дальше.</b></p></div>
+   <div><s data-i="p4">«Напишите в директ»</s><p data-i="p5">Бронь через переписку: ответ через час, вопросы туда-обратно. <b>За это время гость уже забронировал у конкурента.</b></p></div>
+   <div><s data-i="p6">Гость пришёл и пропал</s><p data-i="p7">Нет базы гостей — нельзя позвать на концерт, поздравить с днём рождения, вернуть. <b>Каждого приходится привлекать заново.</b></p></div>
+  </div>
+  <div class="turn"><span data-i="p8">VEXON решает все три задачи одним продуктом</span><a class="btn" style="background:#fff;color:#0d1640" href="#features" data-i="p9">Что внутри</a></div>
+ </div>
+</section>
+
+<section class="band alt" id="what">
+ <div class="wrap">
+  <h2 data-i="w0">Для кого делаем</h2>
+  <p class="lead" data-i="w1">Под каждую нишу — свой набор функций. Не шаблон, а сайт в стиле вашего заведения.</p>
+  <div class="nic" id="nic"></div>
+  <p class="note" data-i="w2">Экраны — наши демо-концепты на вымышленных заведениях.</p>
+ </div>
+</section>
+
+<section class="band" id="features">
+ <div class="wrap">
+  <h2 data-i="f0">Что будет у вас</h2>
+  <p class="lead" data-i="f1">Не просто сайт-визитка, а система: гость находит, бронирует, платит, а потом возвращается.</p>
+  <div class="fg" id="fg"></div>
+  <div class="shots">
+   <div class="shot"><img src="img/desk_admin2.webp" alt=""><p data-i="f2">Админка: меню и стоп-лист обновляются из iiko сами.</p></div>
+   <div class="shot"><img src="img/desk_cafe.webp" alt=""><p data-i="f3">Тот же сайт на компьютере.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="values">
+ <div class="wrap">
+  <h2 data-i="v0">Что для нас главное</h2>
+  <div class="pri" id="pri"></div>
+ </div>
+</section>
+
+<section class="band" id="how">
+ <div class="wrap">
+  <h2 data-i="s0">Как работаем: сайт за 7 дней</h2>
+  <p class="lead" data-i="s1">Вы даёте материалы и отвечаете на вопросы. Всё остальное — на нас.</p>
+  <div class="steps" id="steps"></div>
+  <p class="note" data-i="s2">Приложение в App Store и Google Play — 3–5 недель: нужны аккаунты разработчика и проверка магазинов.</p>
+ </div>
+</section>
+
+<section class="band alt" id="prices">
+ <div class="wrap">
+  <h2 data-i="r0">Пакеты и цены</h2>
+  <p class="lead" data-i="r1">Ориентировочные цены. Точную сумму называем после короткого разговора о вашем заведении.</p>
+  <div class="plans" id="plans"></div>
+  <div class="adds" id="adds"></div>
+  <p class="note" data-i="r2">Домен и хостинг оплачиваются отдельно, по себестоимости. Аккаунты разработчика Apple и Google оформляются на заведение.</p>
+ </div>
+</section>
+
+<section class="band" id="calc">
+ <div class="wrap">
+  <h2 data-i="k0">Соберите свой проект</h2>
+  <p class="lead" data-i="k1">Выберите пакет и дополнения — увидите примерную стоимость и готовую заявку, которую можно отправить нам в Instagram.</p>
+  <div class="calc">
+   <div class="cbox">
+    <h3 data-i="k2">Ваша ниша</h3>
+    <div class="sel" id="kn"></div>
+    <h3 data-i="k3">Пакет</h3>
+    <div class="sel" id="kp"></div>
+    <h3 data-i="k4">Дополнения</h3>
+    <div id="ka"></div>
+   </div>
+   <div class="cbox tot">
+    <div class="sm" data-i="k5">Разово</div>
+    <div class="big" id="t1"></div>
+    <div class="sm" data-i="k6">Поддержка в месяц</div>
+    <div class="big" id="t2" style="font-size:clamp(22px,2.4vw,28px)"></div>
+    <textarea id="msg" aria-label="Заявка" readonly></textarea>
+    <div class="cta" style="margin-top:0">
+     <button class="btn p" id="cp" data-i="k7">Скопировать заявку</button>
+     <a class="btn" style="background:#ffffff1f;color:#fff" href="https://instagram.com/vexon.kz" target="_blank" rel="noopener" data-i="k8">Написать в Instagram</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="faq">
+ <div class="wrap">
+  <h2 data-i="q0">Частые вопросы</h2>
+  <div class="faq" id="fq"></div>
+ </div>
+</section>
+
+<section class="band fin">
+ <div class="wrap">
+  <h2 data-i="z0">Пусть гости приходят к вам</h2>
+  <p class="lead" data-i="z1">Напишите нам — за 15 минут разберёмся, что нужно вашему заведению, и назовём сроки и цену.</p>
+  <div class="cta" style="justify-content:center">
+   <a class="btn w" href="https://instagram.com/vexon.kz" target="_blank" rel="noopener">Instagram @vexon.kz</a>
+   <a class="btn o" href="#calc" data-i="z2">Рассчитать стоимость</a>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <a class="logo" href="#top">VE<span class="x">X</span>ON</a>
+  <span data-i="ft">Сайты и приложения для бизнеса · Астана</span>
+  <span>vexon.kz · @vexon.kz</span>
+  <span>© 2026 VEXON</span>
+ </div>
+</footer>
+
+<script>
+{
+const EN={n1:"What we do",n2:"Features",n3:"How we work",n4:"Pricing",n5:"FAQ",hb:"Discuss a project",
+h1:"Websites and apps that bring you guests",h2:"For cafes, restaurants, gyms, salons and gaming clubs: online booking, menus, Kaspi payments and a guest base that brings people back to you.",
+c1:"Launch from 7 days",c2:"Bookings straight to Telegram",c3:"Menu synced with iiko",c4:"Kaspi payments",b1:"Estimate the cost",b2:"See pricing",
+d1:"When?",d2:"Time",d3:"Guests",d4:"Book a table",d5:"Table booked",d6:"Tap “Book” — this is how a booking reaches the manager",
+p0:"Why don't you have a website yet?",p1:"Guests pick where to go on their phone in a couple of minutes. If you're hard to find and book, they go where it's easy.",
+p2:"Menu as a PDF",p3:"A 28 MB file takes a minute to load, prices are outdated, no photos. <b>The guest closes it and keeps looking.</b>",
+p4:"“DM us to book”",p5:"Booking by chat: an answer in an hour, questions back and forth. <b>Meanwhile the guest has booked with a competitor.</b>",
+p6:"Guests come once and vanish",p7:"No guest base means you can't invite them to a concert, wish them happy birthday or win them back. <b>Every guest has to be attracted again.</b>",
+p8:"VEXON solves all three with one product",p9:"What's inside",
+w0:"Who we build for",w1:"A feature set for each niche. Not a template, but a site in your venue's style.",w2:"Screens are our demo concepts for fictional venues.",
+f0:"What you get",f1:"Not just a business-card site but a system: guests find you, book, pay, and then come back.",f2:"Admin panel: menu and stop-list update from iiko automatically.",f3:"The same site on a computer.",
+v0:"What matters to us",s0:"How we work: a website in 7 days",s1:"You provide the materials and answer questions. We handle the rest.",s2:"An App Store and Google Play app takes 3–5 weeks: developer accounts and store review are needed.",
+r0:"Packages and pricing",r1:"Approximate prices. We give the exact figure after a short talk about your venue.",r2:"Domain and hosting are paid separately, at cost. Apple and Google developer accounts are registered to the venue.",
+k0:"Build your project",k1:"Pick a package and add-ons to see an estimate and a ready request you can send us on Instagram.",k2:"Your niche",k3:"Package",k4:"Add-ons",k5:"One-time",k6:"Support per month",k7:"Copy request",k8:"Message on Instagram",
+q0:"Frequently asked questions",z0:"Let guests come to you",z1:"Message us — in 15 minutes we'll work out what your venue needs and name the timeline and price.",z2:"Estimate the cost",ft:"Websites and apps for business · Astana"};
+
+const T=(o,l)=>typeof o==="string"?o:o[l];
+const ic={
+ web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>',
+ pay:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M2 11h20M6 15h4"/></svg>',
+ usr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18.5 14.8c1.6.9 2.6 2.6 3 5.2"/></svg>',
+ chr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+ app:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>'};
+
+const NICHES=[
+ {img:"cafe_menu",t:{ru:"Кафе и рестораны",en:"Cafes & restaurants"},l:{ru:["Меню с фото, синхронизация с iiko","Бронь стола и выбор по схеме зала","Депозит через Kaspi, банкеты","Заказ по QR-коду со стола"],en:["Photo menu synced with iiko","Table booking with a floor plan","Kaspi deposits, banquets","QR ordering from the table"]}},
+ {img:"gym_sched",t:{ru:"Фитнес-залы",en:"Gyms & studios"},l:{ru:["Расписание тренировок","Запись в пару касаний","Абонементы и напоминание о продлении","Своё приложение с push"],en:["Class schedule","Booking in a couple of taps","Memberships and renewal reminders","Your own app with push"]}},
+ {img:"barb_t1",t:{ru:"Салоны и барбершопы",en:"Salons & barbershops"},l:{ru:["Онлайн-запись к мастеру","Свободное время в реальном времени","«Пора освежить стрижку» через 4 недели","Подключим ваш DIKIDI или YCLIENTS"],en:["Online booking with a master","Free slots in real time","“Time for a fresh cut” after 4 weeks","We connect your DIKIDI or YCLIENTS"]}},
+ {img:"",t:{ru:"Компьютерные клубы",en:"Gaming clubs"},l:{ru:["Свободные места прямо сейчас","Бронь ПК и зон, схема зала","Баланс и пополнение через Kaspi","Турниры и заказ еды к месту"],en:["Free seats right now","Book PCs and zones on a map","Balance top-up via Kaspi","Tournaments and food to your seat"]}}];
+
+const FEAT=[
+ {i:"web",t:{ru:"Сайт заведения",en:"Venue website"},l:{ru:["Свой домен и дизайн в стиле заведения","Меню или прайс с фото и ценами","Афиша событий с бронью на вечер","Рейтинг 2GIS, карта, контакты","Ставится на телефон как приложение"],en:["Your own domain and venue-style design","Menu or price list with photos","Events with booking for the night","2GIS rating, map, contacts","Installs on a phone like an app"]}},
+ {i:"cal",t:{ru:"Бронь и запись",en:"Booking"},l:{ru:["Бронь стола, места или зоны","Схема зала: гость выбирает сам","Запись к мастеру или на тренировку","Каждая бронь — сразу в Telegram","Напоминание за 2 часа, лист ожидания"],en:["Book a table, seat or zone","Floor plan: guests choose","Appointments and classes","Every booking instantly in Telegram","Reminder 2 hours before, waitlist"]}},
+ {i:"pay",t:{ru:"Оплата",en:"Payments"},l:{ru:["Счёт в Kaspi по номеру гостя","Автоматическая предоплата и депозит","Kaspi, карты, Apple Pay, Google Pay","Деньги сразу на счёт заведения"],en:["Kaspi invoice to the guest's number","Automatic prepayment and deposits","Kaspi, cards, Apple Pay, Google Pay","Money goes straight to the venue"]}},
+ {i:"usr",t:{ru:"База гостей",en:"Guest base"},l:{ru:["Каждый гость сохраняется сам","Рассылки о событиях и акциях","Поздравление с днём рождения","«Давно не были» — возвращаем гостя","Отзывы: хорошие в 2GIS, плохие — вам"],en:["Every guest is saved automatically","Event and promo broadcasts","Birthday greetings","“We miss you” win-back messages","Reviews: good to 2GIS, bad to you"]}},
+ {i:"chr",t:{ru:"Для владельца",en:"For the owner"},l:{ru:["Админка: меню, цены, фото, события","Меню и стоп-лист из iiko","Отчёт каждый понедельник в Telegram","Несколько филиалов в одной системе"],en:["Admin: menu, prices, photos, events","Menu and stop-list from iiko","Weekly report every Monday in Telegram","Several branches in one system"]}},
+ {i:"app",pr:1,t:{ru:"Приложение в App Store и Google Play",en:"App Store & Google Play app"},l:{ru:["Всё то же самое плюс push-уведомления","Личный кабинет и история визитов","Бонусы, кэшбэк, уровни гостя","Баланс и пополнение через Kaspi"],en:["Everything above plus push notifications","Personal account and visit history","Bonuses, cashback, guest levels","Balance and Kaspi top-up"]}}];
+
+const PRI=[
+ {t:{ru:"Результат, а не сайт",en:"Results, not just a site"},p:{ru:"Считаем брони, повторные визиты и отзывы — и показываем их вам каждую неделю.",en:"We count bookings, repeat visits and reviews — and show them to you every week."}},
+ {t:{ru:"Быстро",en:"Fast"},p:{ru:"Сайт запускаем от 7 дней. Правки — в течение дня.",en:"Websites launch from 7 days. Edits within a day."}},
+ {t:{ru:"Деньги — ваши",en:"Your money stays yours"},p:{ru:"Оплаты гостей идут сразу на счёт заведения, не через нас.",en:"Guest payments go straight to the venue's account, not through us."}},
+ {t:{ru:"Всё оформлено на вас",en:"You own everything"},p:{ru:"Домен, аккаунты и база гостей принадлежат заведению.",en:"The domain, accounts and guest base belong to the venue."}},
+ {t:{ru:"Мы рядом",en:"We're close"},p:{ru:"Работаем в Астане, на связи в Telegram и Instagram.",en:"Based in Astana, reachable on Telegram and Instagram."}}];
+
+const STEPS=[
+ {d:{ru:"День 1",en:"Day 1"},a:0,w:15,t:{ru:"<b>Знакомство.</b> Разбираемся, что нужно заведению, фиксируем цену и сроки.",en:"<b>Intro.</b> We work out what the venue needs and fix the price and timeline."}},
+ {d:{ru:"Дни 2–3",en:"Days 2–3"},a:14,w:30,t:{ru:"<b>Материалы и дизайн.</b> Меню, фото, логотип — собираем дизайн в вашем стиле.",en:"<b>Materials & design.</b> Menu, photos, logo — we design in your style."}},
+ {d:{ru:"Дни 4–6",en:"Days 4–6"},a:42,w:44,t:{ru:"<b>Сборка.</b> Бронь, Telegram, Kaspi, база гостей. Показываем и правим.",en:"<b>Build.</b> Booking, Telegram, Kaspi, guest base. We show you and refine."}},
+ {d:{ru:"День 7",en:"Day 7"},a:85,w:15,t:{ru:"<b>Запуск.</b> Сайт на домене, ссылка в Instagram и 2GIS, обучаем администратора.",en:"<b>Launch.</b> Site on your domain, link in Instagram and 2GIS, admin training."}},
+ {d:{ru:"Дальше",en:"After"},a:0,w:100,t:{ru:"<b>Ведём.</b> Правки, афиша, рассылки и отчёт каждый понедельник.",en:"<b>Ongoing.</b> Edits, events, broadcasts and a Monday report."}}];
+
+const PLANS=[
+ {id:"s",n:{ru:"Старт",en:"Start"},p:190000,m:15000,d:{ru:"от 7 дней",en:"from 7 days"},s:{ru:"Чтобы вас находили и бронировали.",en:"To be found and booked."},
+  l:{ru:["Сайт на вашем домене, в вашем стиле","Меню или прайс с фото","Онлайн-бронь или запись","Брони и записи в Telegram","Карта, 2GIS, контакты, Instagram","Админка для меню и цен"],en:["Site on your domain, in your style","Menu or price list with photos","Online booking","Bookings in Telegram","Map, 2GIS, contacts, Instagram","Admin for menu and prices"]}},
+ {id:"g",hot:1,n:{ru:"Гости",en:"Guests"},p:390000,m:25000,d:{ru:"10–14 дней",en:"10–14 days"},s:{ru:"Чтобы гости возвращались.",en:"To make guests come back."},
+  l:{ru:["Всё из «Старт»","База гостей","Рассылки об афише и акциях","Дни рождения и «давно не были»","Отзывы в 2GIS после визита","Счёт в Kaspi за бронь","Отчёт каждый понедельник"],en:["Everything in Start","Guest base","Event and promo broadcasts","Birthdays and win-back messages","2GIS reviews after a visit","Kaspi invoice for bookings","Report every Monday"]}},
+ {id:"p",n:{ru:"Премиум",en:"Premium"},p:1200000,m:50000,from:1,d:{ru:"3–5 недель",en:"3–5 weeks"},s:{ru:"Своё приложение для сетей и клубов.",en:"Your own app for chains and clubs."},
+  l:{ru:["Всё из «Гости»","Приложение iOS и Android","Push-уведомления","Бонусы, кэшбэк, личный кабинет","Онлайн-предоплата","Меню и стоп-лист из iiko"],en:["Everything in Guests","iOS and Android app","Push notifications","Bonuses, cashback, personal account","Online prepayment","Menu and stop-list from iiko"]}}];
+
+const ADDS=[
+ {id:"iiko",n:{ru:"Подключение iiko",en:"iiko integration"},p:300000,from:1,no:"p"},
+ {id:"pre",n:{ru:"Онлайн-предоплата и депозит",en:"Online prepayment and deposits"},p:120000,from:1,no:"p"},
+ {id:"map",n:{ru:"Схема зала с выбором места",en:"Floor plan with seat choice"},p:150000,from:1},
+ {id:"qr",n:{ru:"Заказ по QR-коду со стола",en:"QR ordering from the table"},p:200000,from:1},
+ {id:"br",n:{ru:"Ещё один филиал",en:"Another branch"},p:80000},
+ {id:"lead",n:{ru:"Ведём за вас: афиша, рассылки, правки",en:"We run it for you: events, broadcasts, edits"},m:60000}];
+
+const FAQ=[
+ {q:{ru:"Сколько времени занимает запуск?",en:"How long does launch take?"},a:{ru:"Сайт — от 7 дней, пакет «Гости» — 10–14 дней. Приложение в App Store и Google Play — 3–5 недель: нужно оформить аккаунты разработчика и пройти проверку магазинов.",en:"A website takes from 7 days, the Guests package 10–14 days. An App Store and Google Play app takes 3–5 weeks: developer accounts and store review are needed."}},
+ {q:{ru:"Куда идут деньги за предоплату?",en:"Where does prepayment money go?"},a:{ru:"Сразу на счёт заведения через Kaspi или банковскую платёжную систему. Мы не держим ваши деньги и не видим данные карт гостей.",en:"Straight to the venue's account via Kaspi or a bank payment provider. We never hold your money and never see guests' card data."}},
+ {q:{ru:"У нас уже есть iiko / DIKIDI / YCLIENTS. Это проблема?",en:"We already use iiko / DIKIDI / YCLIENTS. Is that a problem?"},a:{ru:"Наоборот. Подключаем то, чем вы уже пользуетесь: меню из iiko, запись из DIKIDI или YCLIENTS. Персоналу не нужно переучиваться.",en:"Quite the opposite. We connect what you already use: the iiko menu, DIKIDI or YCLIENTS booking. Staff don't need retraining."}},
+ {q:{ru:"Сможем сами менять меню и цены?",en:"Can we edit the menu and prices ourselves?"},a:{ru:"Да, в админке с телефона. Если подключён iiko — меню и стоп-лист обновляются сами.",en:"Yes, in the admin panel from your phone. With iiko connected, the menu and stop-list update automatically."}},
+ {q:{ru:"Кому принадлежит сайт и база гостей?",en:"Who owns the site and guest base?"},a:{ru:"Вам. Домен, аккаунты и база гостей оформляются на заведение. Гости дают согласие на рассылки при брони.",en:"You do. The domain, accounts and guest base are registered to the venue. Guests consent to messages when they book."}},
+ {q:{ru:"Что входит в ежемесячную поддержку?",en:"What does monthly support include?"},a:{ru:"Хостинг и работоспособность, обновления, мелкие правки, отчёт по понедельникам. В пакете «Ведём за вас» мы ещё публикуем афишу и запускаем рассылки.",en:"Hosting and uptime, updates, small edits, the Monday report. With “We run it for you” we also publish events and send broadcasts."}},
+ {q:{ru:"Почему не сделать сайт самим на конструкторе?",en:"Why not build it ourselves on a site builder?"},a:{ru:"Можно, но придётся самим разобраться, собрать и связать 3–4 сервиса и всё это поддерживать. Мы делаем под ключ, в вашем стиле, с бронью, Kaspi, iiko и базой гостей в одном месте.",en:"You can, but you'd have to learn it, connect 3–4 services and maintain them yourself. We deliver turnkey, in your style, with booking, Kaspi, iiko and a guest base in one place."}}];
+
+const KK={n1:"Не істейміз",n2:"Мүмкіндіктер",n3:"Қалай жұмыс істейміз",n4:"Бағалар",n5:"Сұрақтар",hb:"Жобаны талқылау",
+h1:"Қонақтарды әкелетін сайттар мен қосымшалар",h2:"Кафе, мейрамхана, фитнес-зал, салон және компьютерлік клубтарға арнап жасаймыз: онлайн-бронь, мәзір, Kaspi арқылы төлем және адамдарды өзіңізге қайта әкелетін қонақтар базасы.",
+c1:"7 күннен бастап іске қосу",c2:"Броньдар бірден Telegram-ға",c3:"iiko-дан мәзір",c4:"Kaspi арқылы төлем",b1:"Құнын есептеу",b2:"Бағаларды көру",
+d1:"Қашан?",d2:"Уақыт",d3:"Қонақтар",d4:"Үстел брондау",d5:"Үстел брондалды",d6:"«Брондау» батырмасын басыңыз — бронь әкімшіге осылай келеді",
+p0:"Неге сізде әлі сайт жоқ?",p1:"Қонақ қайда баратынын телефоннан бірнеше минутта таңдайды. Сізді табу мен брондау қиын болса — ол оңай жерге кетеді.",
+p2:"PDF-тегі мәзір",p3:"28 МБ файл бір минут жүктеледі, бағалар ескірген, фото жоқ. <b>Қонақ жауып, әрі қарай іздейді.</b>",
+p4:"«Директке жазыңыз»",p5:"Хат алмасу арқылы бронь: жауап бір сағаттан кейін, сұрақтар әрі-бері. <b>Осы уақытта қонақ бәсекелесте брондап қойды.</b>",
+p6:"Қонақ келді де, жоғалды",p7:"Қонақтар базасы жоқ — концертке шақыра алмайсыз, туған күнімен құттықтай алмайсыз, қайтара алмайсыз. <b>Әр қонақты қайта тартуға тура келеді.</b>",
+p8:"VEXON үш мәселені бір өніммен шешеді",p9:"Ішінде не бар",
+w0:"Кімге жасаймыз",w1:"Әр салаға — өз функциялары. Үлгі емес, мекемеңіздің стиліндегі сайт.",w2:"Экрандар — ойдан шығарылған мекемелердегі демо-концепттеріміз.",
+f0:"Сізде не болады",f1:"Жай сайт-визитка емес, жүйе: қонақ табады, брондайды, төлейді, сосын қайта келеді.",f2:"Әкімші панелі: мәзір мен стоп-лист iiko-дан өзі жаңарады.",f3:"Сол сайт компьютерде.",
+v0:"Біз үшін ең маңыздысы",s0:"Қалай жұмыс істейміз: сайт 7 күнде",s1:"Сіз материалдарды бересіз және сұрақтарға жауап бересіз. Қалғаны — бізде.",s2:"App Store мен Google Play-дегі қосымша — 3–5 апта: әзірлеуші аккаунттары мен дүкендердің тексеруі қажет.",
+r0:"Пакеттер мен бағалар",r1:"Бағалар шамамен берілген. Нақты соманы мекемеңіз туралы қысқа әңгімеден кейін айтамыз.",r2:"Домен мен хостинг өзіндік құны бойынша бөлек төленеді. Apple мен Google әзірлеуші аккаунттары мекеменің атына рәсімделеді.",
+k0:"Жобаңызды құрастырыңыз",k1:"Пакет пен қосымшаларды таңдаңыз — шамамен құнын және бізге Instagram-ға жіберуге болатын дайын өтінімді көресіз.",k2:"Сіздің салаңыз",k3:"Пакет",k4:"Қосымшалар",k5:"Бір реттік",k6:"Айлық қолдау",k7:"Өтінімді көшіру",k8:"Instagram-ға жазу",
+q0:"Жиі қойылатын сұрақтар",z0:"Қонақтар сізге келсін",z1:"Бізге жазыңыз — 15 минутта мекемеңізге не қажет екенін анықтап, мерзімі мен бағасын айтамыз.",z2:"Құнын есептеу",ft:"Бизнеске арналған сайттар мен қосымшалар · Астана"};
+const KA={
+ nic:[["Кафе мен мейрамханалар",["iiko-мен синхрондалған фото-мәзір","Үстел брондау және зал схемасы","Kaspi арқылы депозит, банкеттер","Үстелден QR-код арқылы тапсырыс"]],
+  ["Фитнес-залдар",["Жаттығулар кестесі","Бірнеше рет басып жазылу","Абонементтер және ұзарту туралы еске салу","Push-хабарламалары бар жеке қосымша"]],
+  ["Салондар мен барбершоптар",["Шеберге онлайн-жазылу","Бос уақыт нақты уақытта","4 аптадан кейін «шаш алдыратын уақыт келді»","DIKIDI немесе YCLIENTS-ті қосамыз"]],
+  ["Компьютерлік клубтар",["Дәл қазір бос орындар","ПК мен аймақтарды схема бойынша брондау","Kaspi арқылы балансты толтыру","Турнирлер және орынға тамақ тапсырысы"]]],
+ feat:[["Мекеме сайты",["Өз доменіңіз, мекеме стиліндегі дизайн","Фотосы мен бағасы бар мәзір немесе прайс","Кешке брондауы бар іс-шаралар афишасы","2GIS рейтингі, карта, байланыс","Телефонға қосымша сияқты орнатылады"]],
+  ["Бронь және жазылу",["Үстелді, орынды немесе аймақты брондау","Зал схемасы: қонақ өзі таңдайды","Шеберге немесе жаттығуға жазылу","Әр бронь — бірден Telegram-ға","2 сағат бұрын еске салу, күту тізімі"]],
+  ["Төлем",["Қонақтың нөміріне Kaspi шоты","Автоматты алдын ала төлем және депозит","Kaspi, карталар, Apple Pay, Google Pay","Ақша бірден мекеменің шотына"]],
+  ["Қонақтар базасы",["Әр қонақ өзі сақталады","Іс-шаралар мен акциялар туралы хабарламалар","Туған күнімен құттықтау","«Көптен келмедіңіз» — қонақты қайтарамыз","Пікірлер: жақсысы 2GIS-ке, жаманы — сізге"]],
+  ["Иесі үшін",["Әкімші панелі: мәзір, баға, фото, іс-шаралар","iiko-дан мәзір мен стоп-лист","Әр дүйсенбі Telegram-ға есеп","Бірнеше филиал бір жүйеде"]],
+  ["App Store мен Google Play-дегі қосымша",["Бәрі сол, оған қоса push-хабарламалар","Жеке кабинет және келу тарихы","Бонустар, кэшбэк, қонақ деңгейлері","Баланс және Kaspi арқылы толтыру"]]],
+ pri:[["Сайт емес, нәтиже","Броньдарды, қайта келулерді және пікірлерді санап, әр апта сізге көрсетеміз."],["Жылдам","Сайтты 7 күннен бастап іске қосамыз. Түзетулер — бір күн ішінде."],["Ақша — сіздікі","Қонақтардың төлемдері бізге емес, бірден мекеменің шотына түседі."],["Бәрі сіздің атыңызда","Домен, аккаунттар және қонақтар базасы мекемеге тиесілі."],["Біз жақынбыз","Астанада жұмыс істейміз, Telegram мен Instagram-да байланыстамыз."]],
+ steps:[["1-күн","<b>Танысу.</b> Мекемеге не керек екенін анықтап, баға мен мерзімді бекітеміз."],["2–3-күндер","<b>Материалдар мен дизайн.</b> Мәзір, фото, логотип — дизайнды сіздің стиліңізде жасаймыз."],["4–6-күндер","<b>Құрастыру.</b> Бронь, Telegram, Kaspi, қонақтар базасы. Көрсетіп, түзетеміз."],["7-күн","<b>Іске қосу.</b> Сайт доменде, сілтеме Instagram мен 2GIS-те, әкімшіні үйретеміз."],["Әрі қарай","<b>Сүйемелдейміз.</b> Түзетулер, афиша, хабарламалар және дүйсенбілік есеп."]],
+ plans:[["Старт","Сізді тауып, брондауы үшін.","7 күннен бастап",["Өз доменіңіздегі, өз стиліңіздегі сайт","Фотосы бар мәзір немесе прайс","Онлайн-бронь немесе жазылу","Броньдар мен жазылулар Telegram-ға","Карта, 2GIS, байланыс, Instagram","Мәзір мен бағаларға арналған әкімші панелі"]],
+  ["Қонақтар","Қонақтар қайта келуі үшін.","10–14 күн",["«Старт» пакетіндегінің бәрі","Қонақтар базасы","Афиша мен акциялар туралы хабарламалар","Туған күндер және «көптен келмедіңіз»","Келгеннен кейін 2GIS-те пікір","Бронь үшін Kaspi шоты","Әр дүйсенбі есеп"]],
+  ["Премиум","Желілер мен клубтарға жеке қосымша.","3–5 апта",["«Қонақтар» пакетіндегінің бәрі","iOS және Android қосымшасы","Push-хабарламалар","Бонустар, кэшбэк, жеке кабинет","Онлайн алдын ала төлем","iiko-дан мәзір мен стоп-лист"]]],
+ adds:["iiko қосу","Онлайн алдын ала төлем және депозит","Орын таңдауы бар зал схемасы","Үстелден QR-код арқылы тапсырыс","Тағы бір филиал","Біз жүргіземіз: афиша, хабарламалар, түзетулер"],
+ faq:[["Іске қосу қанша уақыт алады?","Сайт — 7 күннен бастап, «Қонақтар» пакеті — 10–14 күн. App Store мен Google Play-дегі қосымша — 3–5 апта: әзірлеуші аккаунттарын рәсімдеп, дүкендердің тексеруінен өту керек."],
+  ["Алдын ала төлем ақшасы қайда түседі?","Kaspi немесе банктің төлем жүйесі арқылы бірден мекеменің шотына. Біз ақшаңызды ұстамаймыз және қонақтардың карта деректерін көрмейміз."],
+  ["Бізде iiko / DIKIDI / YCLIENTS бар. Бұл мәселе ме?","Керісінше. Қазір қолданып жүргеніңізді қосамыз: iiko-дан мәзір, DIKIDI немесе YCLIENTS-тен жазылу. Қызметкерлерге қайта үйренудің қажеті жоқ."],
+  ["Мәзір мен бағаларды өзіміз өзгерте аламыз ба?","Иә, телефоннан әкімші панелінде. iiko қосылса — мәзір мен стоп-лист өзі жаңарады."],
+  ["Сайт пен қонақтар базасы кімге тиесілі?","Сізге. Домен, аккаунттар және қонақтар базасы мекеменің атына рәсімделеді. Қонақтар брондау кезінде хабарламаларға келісім береді."],
+  ["Айлық қолдауға не кіреді?","Хостинг пен үздіксіз жұмыс, жаңартулар, ұсақ түзетулер, дүйсенбілік есеп. «Біз жүргіземіз» қызметінде афишаны жариялап, хабарламаларды да жібереміз."],
+  ["Неге сайтты конструкторда өзіміз жасамасқа?","Болады, бірақ өзіңіз үйреніп, 3–4 сервисті байланыстырып, бәрін қолдап отыруыңыз керек. Біз бәрін дайын күйде, сіздің стиліңізде жасаймыз: бронь, Kaspi, iiko және қонақтар базасы бір жерде."]]};
+NICHES.forEach((n,i)=>{n.t.kk=KA.nic[i][0];n.l.kk=KA.nic[i][1]});
+FEAT.forEach((f,i)=>{f.t.kk=KA.feat[i][0];f.l.kk=KA.feat[i][1]});
+PRI.forEach((p,i)=>{p.t.kk=KA.pri[i][0];p.p.kk=KA.pri[i][1]});
+STEPS.forEach((s,i)=>{s.d.kk=KA.steps[i][0];s.t.kk=KA.steps[i][1]});
+PLANS.forEach((p,i)=>{p.n.kk=KA.plans[i][0];p.s.kk=KA.plans[i][1];p.d.kk=KA.plans[i][2];p.l.kk=KA.plans[i][3]});
+ADDS.forEach((a,i)=>{a.n.kk=KA.adds[i]});
+FAQ.forEach((f,i)=>{f.q.kk=KA.faq[i][0];f.a.kk=KA.faq[i][1]});
+const DICT={en:EN,kk:KK};
+const W=(r,e,k)=>L==="ru"?r:L==="en"?e:k;
+const fr=x=>W("от "+x,"from "+x,x+" бастап");
+const fmt=(n)=>n.toLocaleString("ru-RU").replace(/\s/g,"\u00a0")+"\u00a0₸";
+let L="ru",st={n:0,p:"g",a:[]};
+try{const s=JSON.parse(localStorage.getItem("vx")||"{}");if(s.l)L=s.l;if(s.c)st=Object.assign(st,s.c);if(s.t)document.documentElement.dataset.theme=s.t}catch(e){}
+const save=()=>{try{localStorage.setItem("vx",JSON.stringify({l:L,c:st,t:document.documentElement.dataset.theme||""}))}catch(e){}};
+const $=id=>document.getElementById(id);
+
+/* demo phone */
+const DD={ru:["Сегодня","Завтра","Пт"],en:["Today","Tomorrow","Fri"],kk:["Бүгін","Ертең","Жм"]},TT=["18:00","19:30","21:00"],GG=["2","4","6+"];
+let ds=0,ts=1,gs=1,cnt=0;
+const NAMES=["Айгерим","Данияр","Мадина","Арман","Алина"];
+function chipRow(el,arr,sel,set){el.innerHTML=arr.map((x,i)=>`<button class="${i===sel?"on":""}">${x}</button>`).join("");[...el.children].forEach((b,i)=>b.onclick=()=>{set(i);drawDemo()})}
+function drawDemo(){chipRow($("dd"),DD[L],ds,i=>ds=i);chipRow($("dt"),TT,ts,i=>ts=i);chipRow($("dg"),GG,gs,i=>gs=i)}
+function note(name,day,time,g,isNew){
+ const gw=W(g==="2"?"гостя":"гостей","guests","қонақ");
+ const d=document.createElement("div");d.className="nt"+(isNew?" new":"");
+ d.innerHTML=`<div class="t"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2aabee"/><path d="M5.5 11.6l11-4.3c.5-.2 1 .1.8.9l-1.9 8.9c-.1.6-.5.8-1 .5l-2.9-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.3-4.8c.2-.2 0-.3-.3-.1l-6.6 4.1-2.8-.9c-.6-.2-.6-.6.2-.9z" fill="#fff"/></svg>Telegram · ${W("сейчас","now","қазір")}</div><b>${W("Новая бронь","New booking","Жаңа бронь")} · Mira bistro</b><br>${day}, ${time} · ${g} ${gw}<br>${name} · +7 701 555 ${String(10+cnt*7).slice(-2)} 34`;
+ const f=$("tgf");f.prepend(d);while(f.children.length>3)f.lastChild.remove();
+}
+function seedDemo(){$("tgf").innerHTML="";note("Мадина",DD[L][0],"18:00","2",false)}
+$("book").onclick=()=>{
+ cnt++;const n=NAMES[cnt%NAMES.length];
+ $("oktx").textContent=`${DD[L][ds]}, ${TT[ts]} · ${GG[gs]}`;$("okv").classList.add("on");
+ setTimeout(()=>note(n,DD[L][ds],TT[ts],GG[gs],true),350);
+ setTimeout(()=>$("okv").classList.remove("on"),1700);
+};
+
+/* sections */
+function render(){
+ $("nic").innerHTML=NICHES.map(n=>`<div class="nc"><div class="im">${n.img?`<img src="img/${n.img}.webp" alt="">`:`<div class="club"><b>F·CLUB</b>${W("Свободно сейчас: 9 из 30","Free now: 9 of 30","Қазір бос: 30-дан 9")}<div class="seats">${Array.from({length:30},(_,i)=>`<i class="${[2,5,7,11,12,17,22,26,29].includes(i)?"f":i===12?"m":""}"></i>`).join("")}</div><div style="margin-top:10px;color:#8f97b8">${W("Зелёные — свободны","Green — free","Жасылы — бос")}</div></div>`}</div><div class="tx"><h3>${T(n.t,L)}</h3><ul>${T(n.l,L).map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`).join("");
+ $("fg").innerHTML=FEAT.map(f=>`<div class="fc${f.pr?" pr":""}"><div class="ih">${ic[f.i]}</div><h3>${T(f.t,L)}</h3><ul>${T(f.l,L).map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+ $("pri").innerHTML=PRI.map(p=>`<div><h3>${T(p.t,L)}</h3><p>${T(p.p,L)}</p></div>`).join("");
+ $("steps").innerHTML=STEPS.map(s=>`<div class="st"><div class="d">${T(s.d,L)}</div><div class="bar"><i style="left:${s.a}%;width:${s.w}%"></i><span>${T(s.t,L)}</span></div></div>`).join("");
+ const mo=W(" в месяц"," / month"," айына"),take=W("Выбрать","Choose","Таңдау"),F=(x,f)=>f?fr(x):x;
+ $("plans").innerHTML=PLANS.map(p=>`<div class="pl${p.hot?" hot":""}">${p.hot?`<span class="tag">${W("Чаще всего берут","Most popular","Ең танымал")}</span>`:""}<h3>${T(p.n,L)}</h3><div class="sub">${T(p.s,L)} · ${T(p.d,L)}</div><div class="pr">${F(fmt(p.p),p.from)}</div><div class="mo">+ ${F(fmt(p.m),p.from)}${mo}</div><ul>${T(p.l,L).map(x=>`<li>${x}</li>`).join("")}</ul><a class="btn ${p.hot?"p":"g"}" href="#calc" data-plan="${p.id}">${take}</a></div>`).join("");
+ document.querySelectorAll("[data-plan]").forEach(a=>a.onclick=()=>{st.p=a.dataset.plan;calc()});
+ $("adds").innerHTML=ADDS.map(a=>`<div class="ad"><span>${T(a.n,L)}</span><b>${a.p?F(fmt(a.p),a.from):fmt(a.m)+mo}</b></div>`).join("");
+ $("fq").innerHTML=FAQ.map(f=>`<details><summary>${T(f.q,L)}</summary><p>${T(f.a,L)}</p></details>`).join("");
+ calc();
+}
+function calc(){
+ const NN=NICHES.map(n=>T(n.t,L));
+ $("kn").innerHTML=NN.map((n,i)=>`<button class="${i===st.n?"on":""}" data-k="${i}">${n}</button>`).join("");
+ $("kn").querySelectorAll("button").forEach(b=>b.onclick=()=>{st.n=+b.dataset.k;calc()});
+ $("kp").innerHTML=PLANS.map(p=>`<button class="${p.id===st.p?"on":""}" data-k="${p.id}">${T(p.n,L)}</button>`).join("");
+ $("kp").querySelectorAll("button").forEach(b=>b.onclick=()=>{st.p=b.dataset.k;calc()});
+ const av=ADDS.filter(a=>a.no!==st.p);st.a=st.a.filter(id=>av.some(a=>a.id===id));
+ const mo=W("/мес","/mo","/ай");
+ $("ka").innerHTML=av.map(a=>`<label class="opt"><input type="checkbox" id="a_${a.id}" ${st.a.includes(a.id)?"checked":""}><span>${T(a.n,L)}</span><em>${a.p?fmt(a.p):fmt(a.m)+mo}</em></label>`).join("");
+ av.forEach(a=>$("a_"+a.id).onchange=e=>{st.a=e.target.checked?[...st.a,a.id]:st.a.filter(x=>x!==a.id);calc()});
+ const P=PLANS.find(p=>p.id===st.p),sel=ADDS.filter(a=>st.a.includes(a.id));
+ const one=P.p+sel.reduce((s,a)=>s+(a.p||0),0),mon=P.m+sel.reduce((s,a)=>s+(a.m||0),0);
+ const anyFrom=P.from||sel.some(a=>a.from);
+ $("t1").textContent=anyFrom?fr(fmt(one)):fmt(one);$("t2").textContent=P.from?fr(fmt(mon)):fmt(mon);
+ const ad=sel.map(a=>T(a.n,L)).join(", ");
+ $("msg").value=L==="kk"
+  ?`Сәлеметсіз бе! «${NN[st.n]}» саласына жоба қызықтырады.\nПакет: ${T(P.n,L)}${sel.length?"\nҚосымшалар: "+ad:""}\nШамамен: ${$("t1").textContent} + айына ${$("t2").textContent}.\nМекеме: `
+  :L==="ru"
+  ?`Здравствуйте! Интересует проект для ниши «${NN[st.n]}».\nПакет: ${T(P.n,L)}${sel.length?"\nДополнения: "+sel.map(a=>T(a.n,L)).join(", "):""}\nОриентир: ${$("t1").textContent} + ${$("t2").textContent} в месяц.\nЗаведение: `
+  :`Hi! I'm interested in a project for “${NN[st.n]}”.\nPackage: ${T(P.n,L)}${sel.length?"\nAdd-ons: "+sel.map(a=>T(a.n,L)).join(", "):""}\nEstimate: ${$("t1").textContent} + ${$("t2").textContent} per month.\nVenue: `;
+ save();
+}
+$("cp").onclick=async()=>{
+ const b=$("cp"),old=b.textContent;
+ try{await navigator.clipboard.writeText($("msg").value);b.textContent=W("Скопировано","Copied","Көшірілді")}
+ catch(e){$("msg").select();b.textContent=W("Выделите и скопируйте","Select and copy","Белгілеп, көшіріңіз")}
+ setTimeout(()=>b.textContent=old,1800);
+};
+
+/* language */
+const nodes=[...document.querySelectorAll("[data-i]")];nodes.forEach(n=>n.dataset.ru=n.innerHTML);
+function setLang(l){L=l;document.documentElement.lang=l;
+ nodes.forEach(n=>n.innerHTML=DICT[l]&&DICT[l][n.dataset.i]?DICT[l][n.dataset.i]:n.dataset.ru);
+ ["ru","kk","en"].forEach(k=>$("l"+k).classList.toggle("on",l===k));
+ document.title=W("VEXON — сайты и приложения","VEXON — websites and apps","VEXON — сайттар мен қосымшалар");
+ drawDemo();seedDemo();render();save()}
+$("lru").onclick=()=>setLang("ru");$("lkk").onclick=()=>setLang("kk");$("len").onclick=()=>setLang("en");
+
+/* theme */
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',
+ MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>';
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":true};
+function drawTheme(){$("thm").innerHTML=isDark()?SUN:MOON;$("thm").setAttribute("aria-label",isDark()?"Светлая тема":"Тёмная тема")}
+$("thm").onclick=()=>{document.documentElement.dataset.theme=isDark()?"light":"dark";drawTheme();save()};
+new MutationObserver(drawTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+
+drawTheme();setLang(L);
+if("serviceWorker" in navigator&&location.protocol==="https:"&&!location.hostname.endsWith("claude.ai")&&!location.hostname.endsWith("claudeusercontent.com")){
+ try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+}
+}
+</script>
+</body>
+</html>
